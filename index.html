@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadX — AI Lead Intelligence by fabricXai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/src/styles/main.css">
+
+<!-- SVG ICON SYSTEM — inline sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- crosshair / target -->
+  <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></symbol>
+  <!-- grid / dashboard -->
+  <symbol id="ic-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <!-- users -->
+  <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <!-- user-plus -->
+  <symbol id="ic-user-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></symbol>
+  <!-- lightning / signal -->
+  <symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <!-- bar chart -->
+  <symbol id="ic-bar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+  <!-- send / outreach -->
+  <symbol id="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+  <!-- contact -->
+  <symbol id="ic-contact" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><line x1="22" y1="10" x2="22" y2="22"/><line x1="16" y1="16" x2="22" y2="16"/></symbol>
+  <!-- shield -->
+  <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <!-- settings / gear -->
+  <symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <!-- bell -->
+  <symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <!-- menu hamburger -->
+  <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <!-- x close -->
+  <symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <!-- check -->
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <!-- check circle -->
+  <symbol id="ic-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <!-- dollar -->
+  <symbol id="ic-dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <!-- trending up -->
+  <symbol id="ic-trending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+  <!-- activity pulse -->
+  <symbol id="ic-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+  <!-- filter -->
+  <symbol id="ic-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+  <!-- download -->
+  <symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <!-- plus -->
+  <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <!-- chevron down -->
+  <symbol id="ic-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></symbol>
+  <!-- chevron right -->
+  <symbol id="ic-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></symbol>
+  <!-- message / chat -->
+  <symbol id="ic-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <!-- mail -->
+  <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <!-- list / clipboard -->
+  <symbol id="ic-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+  <!-- link / share -->
+  <symbol id="ic-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
+  <!-- credit card -->
+  <symbol id="ic-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+  <!-- eye -->
+  <symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <!-- scan / barcode -->
+  <symbol id="ic-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol>
+  <!-- scissors / thread -->
+  <symbol id="ic-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+  <!-- cpu / chip -->
+  <symbol id="ic-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="6" height="6"/><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="14" x2="22" y2="14"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="14" x2="4" y2="14"/></symbol>
+  <!-- truck / logistics -->
+  <symbol id="ic-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+  <!-- award -->
+  <symbol id="ic-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+  <!-- info -->
+  <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <!-- alert triangle -->
+  <symbol id="ic-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <!-- clock -->
+  <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <!-- calendar -->
+  <symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <!-- refresh -->
+  <symbol id="ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+  <!-- arrow right -->
+  <symbol id="ic-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <!-- star -->
+  <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <!-- lock -->
+  <symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <!-- globe -->
+  <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <!-- briefcase -->
+  <symbol id="ic-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <!-- map pin -->
+  <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <!-- tag -->
+  <symbol id="ic-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+  <!-- layers / fabric -->
+  <symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <!-- database -->
+  <symbol id="ic-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+  <!-- logout -->
+  <symbol id="ic-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <!-- whatsapp / chat bubble -->
+  <symbol id="ic-wp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <!-- linkedin placeholder -->
+  <symbol id="ic-li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+</svg>
+
+
+</head>
+<body>
+<!-- ████████ APP HTML ████████ -->
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">
+      <div class="sb-logo-icon"><svg class="ic" width="18" height="18"><use href="#ic-target"/></svg></div>
+      <div class="sb-logo-text">
+        <div class="sb-logo-name">Lead<b>X</b></div>
+        <div class="sb-logo-sub">by fabricXai</div>
+      </div>
+    </div>
+    <div class="sb-ws">
+      <div class="ws-icon">DT</div>
+      <div style="flex:1;overflow:hidden">
+        <div class="ws-name">Delta Textiles Ltd.</div>
+        <div class="ws-plan">Strike Plan</div>
+      </div>
+      <svg class="ic ws-chevron" width="12" height="12"><use href="#ic-chevron-down"/></svg>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-lbl">Main</div>
+    <div class="nav-item active" onclick="switchView('dashboard',this)">
+      <div class="nav-icon"><svg class="ic" width="15" height="15"><use href="#ic-grid"/></svg></div>
+      <span>Dashboard</span>
+    </div>
+    <div class="nav-item" onclick="switchView('leads',this)">
+      <div class="nav-icon"><svg class="ic" width="15" height="15"><use href="#ic-users"/></svg></div>
+      <span>All Leads</span>
+      <div class="nav-badge">47</div>
+    </div>
+    <div class="nav-item" onclick="switchView('signals',this)">
+      <div class="nav-icon"><svg class="ic" width="15" height="15"><use href="#ic-zap"/></svg></div>
+      <span>Signal Feed</span>
+      <div class="nav-badge">12</div>
+    </div>
+    <div class="nav-item" onclick="switchView('analytics',this)">
+      <div class="nav-icon"><svg class="ic" width="15" height="15"><use href="#ic-bar"/></svg></div>
+      <span>Analytics</span>
+    </div>
+    <div class="nav-lbl">Tools</div>
+    <div class="nav-item" onclick="switchView('outreach',this)">
+      <div class="nav-icon"><svg class="ic" width="15" height="15"><use href="#ic-send"/></svg></div>
+      <span>Outreach</span>
+    </div>
+    <div class="nav-item" onclick="switchView('contacts',this)">
+      <div class="nav-icon"><svg class="ic" width="15" height="15"><use href="#ic-contact"/></svg></div>
+      <span>Contacts</span>
+    </div>
+    <div class="nav-item" onclick="switchView('compliance',this)">
+      <div class="nav-icon"><svg class="ic" width="15" height="15"><use href="#ic-shield"/></svg></div>
+      <span>Compliance</span>
+    </div>
+    <div class="nav-lbl">Config</div>
+    <div class="nav-item" onclick="switchView('settings',this)">
+      <div class="nav-icon"><svg class="ic" width="15" height="15"><use href="#ic-settings"/></svg></div>
+      <span>Settings</span>
+    </div>
+  </nav>
+  <div class="sb-bottom">
+    <div class="sb-user" onclick="showUserMenu()">
+      <div class="user-av">RK</div>
+      <div>
+        <div class="user-name">Rafiqul Karim</div>
+        <div class="user-role">VP Sales · Delta Textiles</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <!-- Ecosystem Banner -->
+  <div class="eco-banner">
+    <span class="eco-badge">fabricXai ECOSYSTEM</span>
+    <span>LeadX is 1 of 22 agents in the fabricXai platform. You're on the <strong style="color:rgba(255,255,255,.6)">Strike Plan</strong>.</span>
+    <div class="eco-upgrade" onclick="showUpgradeModal()">
+      <svg class="ic" width="10" height="10"><use href="#ic-layers"/></svg>
+      Upgrade to Full Platform
+    </div>
+  </div>
+
+  <!-- Signal Ticker -->
+  <div class="signal-ticker" id="signal-ticker">
+    <div class="ticker-label"><span class="live-dot"></span>LIVE SIGNALS</div>
+    <div class="ticker-track">
+      <div class="ticker-scroll" id="ticker-scroll">
+        <span class="tick-item" onclick="showLeadDetail('primark')"><span class="tick-dot o"></span>Primark SS2027 BSCI window · <span class="tick-score">94/A</span> · 38 days</span>
+        <span class="tick-item" onclick="showLeadDetail('inditex')"><span class="tick-dot r"></span>Inditex/Zara RFQ detected · <span class="tick-score">89/A</span> · ~5 days</span>
+        <span class="tick-item" onclick="showLeadDetail('asos')"><span class="tick-dot o"></span>ASOS BSCI audit booking · <span class="tick-score">86/A</span> · 62 days</span>
+        <span class="tick-item" onclick="showLeadDetail('ms')"><span class="tick-dot o"></span>M&S Plan A 2026 compliance update · <span class="tick-score">87/A</span></span>
+        <span class="tick-item" onclick="showLeadDetail('hm')"><span class="tick-dot g"></span>H&M hired Compliance Manager · Dhaka · <span class="tick-score">78/B</span></span>
+        <span class="tick-item" onclick="showLeadDetail('next')"><span class="tick-dot g"></span>Next plc. factory window open · 45 days · <span class="tick-score">71/B</span></span>
+        <span class="tick-item" onclick="showLeadDetail('gap')"><span class="tick-dot g"></span>GAP Inc. vendor qualification · Knitwear</span>
+        <span class="tick-item" onclick="showLeadDetail('target')"><span class="tick-dot g"></span>Target Corp. new Sourcing Director · <span class="tick-score">64/C</span></span>
+        <!-- duplicate for seamless loop -->
+        <span class="tick-item" onclick="showLeadDetail('primark')"><span class="tick-dot o"></span>Primark SS2027 BSCI window · <span class="tick-score">94/A</span> · 38 days</span>
+        <span class="tick-item" onclick="showLeadDetail('inditex')"><span class="tick-dot r"></span>Inditex/Zara RFQ detected · <span class="tick-score">89/A</span> · ~5 days</span>
+        <span class="tick-item" onclick="showLeadDetail('asos')"><span class="tick-dot o"></span>ASOS BSCI audit booking · <span class="tick-score">86/A</span> · 62 days</span>
+        <span class="tick-item" onclick="showLeadDetail('ms')"><span class="tick-dot o"></span>M&S Plan A 2026 compliance update · <span class="tick-score">87/A</span></span>
+        <span class="tick-item" onclick="showLeadDetail('hm')"><span class="tick-dot g"></span>H&M hired Compliance Manager · Dhaka · <span class="tick-score">78/B</span></span>
+        <span class="tick-item" onclick="showLeadDetail('next')"><span class="tick-dot g"></span>Next plc. factory window open · 45 days · <span class="tick-score">71/B</span></span>
+        <span class="tick-item" onclick="showLeadDetail('gap')"><span class="tick-dot g"></span>GAP Inc. vendor qualification · Knitwear</span>
+        <span class="tick-item" onclick="showLeadDetail('target')"><span class="tick-dot g"></span>Target Corp. new Sourcing Director · <span class="tick-score">64/C</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-toggle" onclick="toggleSidebar()">
+      <svg class="ic" width="16" height="16"><use href="#ic-menu"/></svg>
+    </div>
+    <div class="breadcrumb" id="breadcrumb">
+      <span>LeadX</span>
+      <span class="breadcrumb-sep">›</span>
+      <span class="cur">Dashboard</span>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap" style="display:flex;align-items:center;background:var(--s50);border:1px solid var(--border);border-radius:var(--r8);padding:0 10px;gap:6px;height:32px">
+        <svg class="ic" width="12" height="12" style="color:var(--s500)"><use href="#ic-filter"/></svg>
+        <input id="global-search" placeholder="Search leads, buyers..." style="background:none;border:none;color:var(--white);font-size:12px;width:160px" oninput="globalSearch(this.value)" onkeydown="if(event.key==='Escape'){this.value='';hideSearchResults()}" onfocus="if(this.value)globalSearch(this.value)"/>
+      </div>
+      <div id="search-results" class="search-results" style="display:none;position:absolute;top:56px;right:200px;width:280px;z-index:500"></div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        GARMENT SKILL ACTIVE
+      </div>
+      <button class="tb-btn ghost" onclick="openHunter()">
+        <svg class="ic" width="12" height="12"><use href="#ic-target"/></svg>
+        HUNTER
+      </button>
+      <button class="tb-btn fire" onclick="showNewLeadModal()">
+        <svg class="ic" width="12" height="12"><use href="#ic-plus"/></svg>
+        New Lead
+      </button>
+      <div class="tb-icon-btn" id="notif-btn" onclick="toggleNotifDrop()">
+        <svg class="ic" width="14" height="14"><use href="#ic-bell"/></svg>
+        <div class="notif-dot"></div>
+        <!-- Notification Dropdown -->
+        <div class="notif-drop" id="notif-drop" style="display:none">
+          <div class="nd-head">
+            <div class="nd-title">Notifications</div>
+            <div class="nd-clear" onclick="clearNotifs(event)">Mark all read</div>
+          </div>
+          <div class="nd-item unread" onclick="handleNotif('primark')">
+            <div class="nd-icon" style="background:var(--orange-10);color:var(--orange)"><svg class="ic" width="14" height="14"><use href="#ic-zap"/></svg></div>
+            <div>
+              <div class="nd-text"><strong>HUNTER:</strong> Primark BSCI window closes in 38 days. Decision maker active now.</div>
+              <div class="nd-time">2 hours ago</div>
+            </div>
+          </div>
+          <div class="nd-item unread" onclick="handleNotif('inditex')">
+            <div class="nd-icon" style="background:var(--teal-10);color:var(--teal)"><svg class="ic" width="14" height="14"><use href="#ic-target"/></svg></div>
+            <div>
+              <div class="nd-text"><strong>Signal:</strong> Inditex/Zara RFQ activity detected — knitwear, Bangladesh preferred.</div>
+              <div class="nd-time">4 hours ago</div>
+            </div>
+          </div>
+          <div class="nd-item unread" onclick="handleNotif('reply')">
+            <div class="nd-icon" style="background:var(--go10);color:var(--go)"><svg class="ic" width="14" height="14"><use href="#ic-wp"/></svg></div>
+            <div>
+              <div class="nd-text"><strong>Reply:</strong> Ramona Khalid (Primark) replied to your WhatsApp.</div>
+              <div class="nd-time">6 hours ago</div>
+            </div>
+          </div>
+          <div class="nd-item" onclick="handleNotif('won')">
+            <div class="nd-icon" style="background:var(--go10);color:var(--go)"><svg class="ic" width="14" height="14"><use href="#ic-award"/></svg></div>
+            <div>
+              <div class="nd-text"><strong>Won:</strong> ALDI UK deal confirmed — $220K/yr workwear contract signed!</div>
+              <div class="nd-time">1 day ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-av" onclick="showUserMenu()">RK</div>
+    </div>
+  </div>
+
+  <!-- VIEWS -->
+  <div class="views" id="views" onclick="closeDropdowns(event)">
+
+  <!-- ▸ DASHBOARD -->
+  <div class="view active" id="view-dashboard">
+    <div class="kpi-row">
+      <div class="kpi-card" onclick="switchView('leads',null)">
+        <div class="kpi-top"><div class="kpi-lbl">Active Leads</div><div class="kpi-icon ki-orange"><svg class="ic" width="14" height="14"><use href="#ic-users"/></svg></div></div>
+        <div class="kpi-val">47</div>
+        <div class="kpi-meta"><div class="kpi-delta kd-up"><svg class="ic" width="9" height="9"><use href="#ic-trending"/></svg>+12</div><span>vs last week</span></div>
+      </div>
+      <div class="kpi-card" onclick="switchView('analytics',null)">
+        <div class="kpi-top"><div class="kpi-lbl">Pipeline Value</div><div class="kpi-icon ki-teal"><svg class="ic" width="14" height="14"><use href="#ic-dollar"/></svg></div></div>
+        <div class="kpi-val" style="color:var(--teal)">$2.4M</div>
+        <div class="kpi-meta"><div class="kpi-delta kd-up"><svg class="ic" width="9" height="9"><use href="#ic-trending"/></svg>+18%</div><span>MoM growth</span></div>
+      </div>
+      <div class="kpi-card" onclick="switchView('analytics',null)">
+        <div class="kpi-top"><div class="kpi-lbl">Win Rate</div><div class="kpi-icon ki-go"><svg class="ic" width="14" height="14"><use href="#ic-check-circle"/></svg></div></div>
+        <div class="kpi-val" style="color:var(--go)">34%</div>
+        <div class="kpi-meta"><div class="kpi-delta kd-up"><svg class="ic" width="9" height="9"><use href="#ic-trending"/></svg>+6pp</div><span>since LeadX</span></div>
+      </div>
+      <div class="kpi-card" onclick="openHunter()">
+        <div class="kpi-top"><div class="kpi-lbl">HUNTER Alerts</div><div class="kpi-icon ki-warn"><svg class="ic" width="14" height="14"><use href="#ic-zap"/></svg></div></div>
+        <div class="kpi-val" style="color:var(--warn)">12</div>
+        <div class="kpi-meta"><div class="kpi-delta kd-warn"><svg class="ic" width="9" height="9"><use href="#ic-warn"/></svg>4 urgent</div><span>need action today</span></div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-left">
+        <!-- Signal Feed -->
+        <div class="signal-card">
+          <div class="sc-head">
+            <div class="sc-dots"><div class="sc-dot r"></div><div class="sc-dot y"></div><div class="sc-dot g"></div></div>
+            <div class="sc-head-title">HUNTER Signal Feed · Garment Vertical</div>
+            <div class="sc-live"><span class="live-dot"></span>LIVE · 12</div>
+          </div>
+          <div class="signal-list">
+            <div class="sig-row priority" onclick="showLeadDetail('primark')">
+              <div class="sig-iw si-or"><svg class="ic" width="16" height="16" style="color:var(--orange)"><use href="#ic-target"/></svg></div>
+              <div><div class="sig-co">Primark Sourcing Ltd.</div><div class="sig-det">SS2027 factory list open · BSCI audit window: <strong style="color:var(--orange)">38 days</strong></div></div>
+              <div class="sig-rt"><div class="sig-score ss-h">94/A</div><span class="sig-badge sb-strike">STRIKE</span><div class="sig-time">2h ago</div></div>
+            </div>
+            <div class="sig-row priority" onclick="showLeadDetail('inditex')">
+              <div class="sig-iw si-te"><svg class="ic" width="16" height="16" style="color:var(--teal)"><use href="#ic-zap"/></svg></div>
+              <div><div class="sig-co">Inditex / Zara Sourcing</div><div class="sig-det">RFQ activity detected · SS2026 knitwear · Bangladesh preferred</div></div>
+              <div class="sig-rt"><div class="sig-score ss-h">89/A</div><span class="sig-badge sb-attack">ATTACK</span><div class="sig-time">4h ago</div></div>
+            </div>
+            <div class="sig-row" onclick="showLeadDetail('hm')">
+              <div class="sig-iw si-wa"><svg class="ic" width="16" height="16" style="color:var(--warn)"><use href="#ic-user-plus"/></svg></div>
+              <div><div class="sig-co">H&amp;M Global Sourcing</div><div class="sig-det">Hired Compliance Manager · Dhaka office · Signals supplier screening</div></div>
+              <div class="sig-rt"><div class="sig-score ss-m">78/B</div><span class="sig-badge sb-monitor">MONITOR</span><div class="sig-time">6h ago</div></div>
+            </div>
+            <div class="sig-row" onclick="showLeadDetail('next')">
+              <div class="sig-iw si-go"><svg class="ic" width="16" height="16" style="color:var(--go)"><use href="#ic-scan"/></svg></div>
+              <div><div class="sig-co">Next plc. Sourcing</div><div class="sig-det">Factory approval window open · 45 days remaining</div></div>
+              <div class="sig-rt"><div class="sig-score ss-m">71/B</div><span class="sig-badge sb-window">WINDOW</span><div class="sig-time">1d ago</div></div>
+            </div>
+            <div class="sig-row priority" onclick="showLeadDetail('asos')">
+              <div class="sig-iw si-or"><svg class="ic" width="16" height="16" style="color:var(--orange)"><use href="#ic-shield"/></svg></div>
+              <div><div class="sig-co">ASOS Sustainability</div><div class="sig-det">BSCI audit booking open Q3 2026 · Bangladesh factories</div></div>
+              <div class="sig-rt"><div class="sig-score ss-h">86/A</div><span class="sig-badge sb-strike">URGENT</span><div class="sig-time">1d ago</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leads Table -->
+        <div class="table-wrap">
+          <div class="lt-head">
+            <div class="sec-title" style="margin:0;font-size:14px">Top Leads <span class="sec-count">47</span></div>
+            <div class="lt-tabs" style="margin-left:auto">
+              <div class="lt-tab active" onclick="filterDashLeads('all',this)">All</div>
+              <div class="lt-tab" onclick="filterDashLeads('strike',this)">STRIKE</div>
+              <div class="lt-tab" onclick="filterDashLeads('hot',this)">Hot</div>
+              <div class="lt-tab" onclick="filterDashLeads('new',this)">New</div>
+            </div>
+            <button class="tb-btn ghost" onclick="switchView('leads',null)">
+              Full View <svg class="ic" width="11" height="11"><use href="#ic-arrow-right"/></svg>
+            </button>
+          </div>
+          <table id="dash-leads-table">
+            <thead><tr><th onclick="sortTable(this)">Company</th><th onclick="sortTable(this)">Kill Score</th><th>Signals</th><th>Status</th><th>Contact</th><th></th></tr></thead>
+            <tbody>
+              <tr onclick="showLeadDetail('primark')" data-filter="all strike hot">
+                <td><div class="lead-co-cell"><div class="lead-av">PR</div><div><div class="lead-name">Primark Sourcing Ltd.</div><div class="lead-type">UK · Fast Fashion · BSCI</div></div></div></td>
+                <td><div class="score-bar-w"><span class="score-n" style="color:var(--orange)">94</span><div class="score-bar"><div class="score-fill sf-h" style="width:94%"></div></div></div></td>
+                <td><div class="mini-tags"><span class="mini-tag mt-bsci">BSCI</span><span class="mini-tag mt-rfq">RFQ</span></div></td>
+                <td><div class="status-tag st-strike"><span class="st-dot"></span>STRIKE</div></td>
+                <td><div style="font-size:11px;color:var(--s500)">Ramona Khalid<br><span style="color:var(--teal)">WhatsApp · active 2h</span></div></td>
+                <td onclick="event.stopPropagation()"><button class="act-btn" onclick="hunterContext('primark')">HUNTER</button></td>
+              </tr>
+              <tr onclick="showLeadDetail('inditex')" data-filter="all strike hot">
+                <td><div class="lead-co-cell"><div class="lead-av">IZ</div><div><div class="lead-name">Inditex / Zara</div><div class="lead-type">ES · Fashion · RFQ</div></div></div></td>
+                <td><div class="score-bar-w"><span class="score-n" style="color:var(--orange)">89</span><div class="score-bar"><div class="score-fill sf-h" style="width:89%"></div></div></div></td>
+                <td><div class="mini-tags"><span class="mini-tag mt-rfq">RFQ</span></div></td>
+                <td><div class="status-tag st-strike"><span class="st-dot"></span>ATTACK</div></td>
+                <td><div style="font-size:11px;color:var(--s500)">Carlos Vidal<br><span style="color:var(--teal)">email · 4h ago</span></div></td>
+                <td onclick="event.stopPropagation()"><button class="act-btn" onclick="hunterContext('inditex')">HUNTER</button></td>
+              </tr>
+              <tr onclick="showLeadDetail('hm')" data-filter="all new">
+                <td><div class="lead-co-cell"><div class="lead-av">HM</div><div><div class="lead-name">H&amp;M Global Sourcing</div><div class="lead-type">SE · Fast Fashion</div></div></div></td>
+                <td><div class="score-bar-w"><span class="score-n" style="color:var(--teal)">78</span><div class="score-bar"><div class="score-fill sf-m" style="width:78%"></div></div></div></td>
+                <td><div class="mini-tags"><span class="mini-tag mt-hire">HIRE</span></div></td>
+                <td><div class="status-tag st-watch"><span class="st-dot"></span>MONITOR</div></td>
+                <td><div style="font-size:11px;color:var(--s500)">Lena Bergstrom<br><span style="color:var(--s500)">LinkedIn</span></div></td>
+                <td onclick="event.stopPropagation()"><button class="act-btn teal" onclick="showOutreachModal('hm')">Outreach</button></td>
+              </tr>
+              <tr onclick="showLeadDetail('next')" data-filter="all hot">
+                <td><div class="lead-co-cell"><div class="lead-av">NX</div><div><div class="lead-name">Next plc. Sourcing</div><div class="lead-type">UK · Value Retail</div></div></div></td>
+                <td><div class="score-bar-w"><span class="score-n" style="color:var(--teal)">71</span><div class="score-bar"><div class="score-fill sf-m" style="width:71%"></div></div></div></td>
+                <td><div class="mini-tags"><span class="mini-tag mt-rfq">WINDOW</span></div></td>
+                <td><div class="status-tag st-warm"><span class="st-dot"></span>PIPELINE</div></td>
+                <td><div style="font-size:11px;color:var(--s500)">James Clarke<br><span style="color:var(--s500)">email</span></div></td>
+                <td onclick="event.stopPropagation()"><button class="act-btn teal" onclick="showOutreachModal('next')">Outreach</button></td>
+              </tr>
+              <tr onclick="showLeadDetail('vertex')" data-filter="all">
+                <td><div class="lead-co-cell"><div class="lead-av">VX</div><div><div class="lead-name">Vertex Apparel</div><div class="lead-type">US · Series B · $12M</div></div></div></td>
+                <td><div class="score-bar-w"><span class="score-n" style="color:var(--warn)">65</span><div class="score-bar"><div class="score-fill sf-l" style="width:65%"></div></div></div></td>
+                <td><div class="mini-tags"><span class="mini-tag mt-fund">FUND</span></div></td>
+                <td><div class="status-tag st-cold"><span class="st-dot"></span>COLD</div></td>
+                <td><div style="font-size:11px;color:var(--s500)">Sara Chen<br><span style="color:var(--s500)">no reply · 5d</span></div></td>
+                <td onclick="event.stopPropagation()"><button class="act-btn" onclick="hunterContext('vertex')">Re-engage</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right panel -->
+      <div class="dash-right">
+        <div class="smc">
+          <div class="smc-title"><svg class="ic" width="14" height="14" style="color:var(--orange)"><use href="#ic-pulse"/></svg>Pipeline Stages</div>
+          <div class="pipe-stages">
+            <div class="pipe-stage"><div class="ps-lbl">New Signal</div><div class="ps-bar"><div class="ps-fill" style="width:100%;background:var(--teal)"></div></div><div class="ps-n">18</div></div>
+            <div class="pipe-stage"><div class="ps-lbl">Engaged</div><div class="ps-bar"><div class="ps-fill" style="width:72%;background:var(--orange)"></div></div><div class="ps-n">13</div></div>
+            <div class="pipe-stage"><div class="ps-lbl">Demo/Call</div><div class="ps-bar"><div class="ps-fill" style="width:44%;background:var(--warn)"></div></div><div class="ps-n">8</div></div>
+            <div class="pipe-stage"><div class="ps-lbl">Proposal</div><div class="ps-bar"><div class="ps-fill" style="width:28%;background:var(--orange-3)"></div></div><div class="ps-n">5</div></div>
+            <div class="pipe-stage"><div class="ps-lbl">Won</div><div class="ps-bar"><div class="ps-fill" style="width:17%;background:var(--go)"></div></div><div class="ps-n">3</div></div>
+          </div>
+        </div>
+        <div class="smc">
+          <div class="smc-title"><svg class="ic" width="14" height="14" style="color:var(--orange)"><use href="#ic-bar"/></svg>This Month</div>
+          <div class="smc-row"><div class="smc-lbl">Signals detected</div><div class="smc-val orange">234</div></div>
+          <div class="smc-row"><div class="smc-lbl">Outreach sent</div><div class="smc-val">89</div></div>
+          <div class="smc-row"><div class="smc-lbl">Reply rate</div><div class="smc-val go">31%</div></div>
+          <div class="smc-row"><div class="smc-lbl">Meetings booked</div><div class="smc-val teal">12</div></div>
+          <div class="smc-row"><div class="smc-lbl">Deals won</div><div class="smc-val orange">3</div></div>
+          <div class="smc-row"><div class="smc-lbl">Revenue added</div><div class="smc-val go">$420K</div></div>
+        </div>
+        <div class="smc">
+          <div class="smc-title"><svg class="ic" width="14" height="14" style="color:var(--orange)"><use href="#ic-shield"/></svg>Compliance Windows</div>
+          <div class="comp-items">
+            <div class="comp-item" onclick="showComplianceDetail('primark-bsci')">
+              <div class="comp-days urgent"><div class="comp-n">38</div><div class="comp-lbl">DAYS</div></div>
+              <div class="comp-info"><div class="comp-co">Primark SS2027</div><div class="comp-cert">BSCI Audit Required</div></div>
+              <svg class="ic" width="13" height="13" style="color:var(--s300)"><use href="#ic-chevron-right"/></svg>
+            </div>
+            <div class="comp-item" onclick="showComplianceDetail('next-bsci')">
+              <div class="comp-days urgent"><div class="comp-n">45</div><div class="comp-lbl">DAYS</div></div>
+              <div class="comp-info"><div class="comp-co">Next plc. Factory List</div><div class="comp-cert">SA8000 + WRAP</div></div>
+              <svg class="ic" width="13" height="13" style="color:var(--s300)"><use href="#ic-chevron-right"/></svg>
+            </div>
+            <div class="comp-item" onclick="showComplianceDetail('asos-bsci')">
+              <div class="comp-days warn"><div class="comp-n">62</div><div class="comp-lbl">DAYS</div></div>
+              <div class="comp-info"><div class="comp-co">ASOS Q3 Audit</div><div class="comp-cert">BSCI + GOTS</div></div>
+              <svg class="ic" width="13" height="13" style="color:var(--s300)"><use href="#ic-chevron-right"/></svg>
+            </div>
+            <div class="comp-item" onclick="showComplianceDetail('hm-higg')">
+              <div class="comp-days ok"><div class="comp-n">90</div><div class="comp-lbl">DAYS</div></div>
+              <div class="comp-info"><div class="comp-co">H&amp;M Supplier Screen</div><div class="comp-cert">Higg FEM + SA8000</div></div>
+              <svg class="ic" width="13" height="13" style="color:var(--s300)"><use href="#ic-chevron-right"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▸ ALL LEADS (Kanban) -->
+  <div class="view" id="view-leads">
+    <div class="sec-hdr">
+      <div class="sec-title">All Leads <span class="sec-count">47</span></div>
+      <div class="sec-actions">
+        <button class="tb-btn ghost" onclick="exportCSV()">
+          <svg class="ic" width="12" height="12"><use href="#ic-download"/></svg>Export CSV
+        </button>
+        <button class="tb-btn fire" onclick="showNewLeadModal()">
+          <svg class="ic" width="12" height="12"><use href="#ic-plus"/></svg>Add Lead
+        </button>
+      </div>
+    </div>
+    <div class="filter-bar" style="margin-bottom:16px">
+      <div class="filter-grp">
+        <div class="filter-lbl">STATUS</div>
+        <div class="filter-chip active" onclick="filterKanban('all',this)">All (47)</div>
+        <div class="filter-chip" onclick="filterKanban('strike',this)">STRIKE (12)</div>
+        <div class="filter-chip" onclick="filterKanban('pipeline',this)">Pipeline (18)</div>
+        <div class="filter-chip" onclick="filterKanban('cold',this)">Cold (8)</div>
+      </div>
+      <div class="filter-div"></div>
+      <div class="filter-grp">
+        <div class="filter-lbl">SIGNAL</div>
+        <div class="filter-chip" onclick="filterKanbanSignal('bsci',this)">BSCI</div>
+        <div class="filter-chip" onclick="filterKanbanSignal('rfq',this)">RFQ</div>
+        <div class="filter-chip" onclick="filterKanbanSignal('hire',this)">Hiring</div>
+        <div class="filter-chip" onclick="filterKanbanSignal('fund',this)">Funding</div>
+      </div>
+      <div class="filter-div"></div>
+      <div class="filter-grp">
+        <div class="filter-lbl">REGION</div>
+        <div class="filter-chip" onclick="filterChipToggle(this)">UK/EU</div>
+        <div class="filter-chip" onclick="filterChipToggle(this)">US</div>
+        <div class="filter-chip" onclick="filterChipToggle(this)">APAC</div>
+      </div>
+    </div>
+    <div class="kanban-board">
+      <div class="kanban-col kc-new">
+        <div class="k-col-head">
+          <div class="k-col-title"><svg class="ic" width="12" height="12" style="color:var(--teal)"><use href="#ic-zap"/></svg>New Signals</div>
+          <div class="k-count">18</div>
+        </div>
+        <div class="k-cards">
+          <div class="k-card" onclick="showLeadDetail('ms')"><div class="k-card-top"><div class="k-card-co">M&amp;S Clothing</div><div class="k-score ks-h">87</div></div><div class="k-det">Plan A 2026 compliance updated · Seeking GOTS suppliers</div><div class="k-tags"><span class="k-tag kt-b">BSCI</span><span class="k-tag kt-r">GOTS</span></div><div class="k-foot"><div class="k-time"><svg class="ic" width="9" height="9"><use href="#ic-clock"/></svg> 1h ago</div><button class="k-act" onclick="event.stopPropagation();hunterContext('ms')"><svg class="ic" width="9" height="9"><use href="#ic-target"/></svg> Pursue</button></div></div>
+          <div class="k-card" onclick="showLeadDetail('asos')"><div class="k-card-top"><div class="k-card-co">ASOS Sourcing</div><div class="k-score ks-h">86</div></div><div class="k-det">BSCI audit booking open Q3 2026 Bangladesh factories</div><div class="k-tags"><span class="k-tag kt-b">BSCI</span></div><div class="k-foot"><div class="k-time"><svg class="ic" width="9" height="9"><use href="#ic-clock"/></svg> 3h ago</div><button class="k-act" onclick="event.stopPropagation();hunterContext('asos')"><svg class="ic" width="9" height="9"><use href="#ic-target"/></svg> Pursue</button></div></div>
+          <div class="k-card" onclick="showLeadDetail('gap')"><div class="k-card-top"><div class="k-card-co">GAP Inc.</div><div class="k-score ks-m">74</div></div><div class="k-det">Vendor qualification program open · Knitwear focus</div><div class="k-tags"><span class="k-tag kt-r">RFQ</span></div><div class="k-foot"><div class="k-time"><svg class="ic" width="9" height="9"><use href="#ic-clock"/></svg> 5h ago</div><button class="k-act" onclick="event.stopPropagation();hunterContext('gap')"><svg class="ic" width="9" height="9"><use href="#ic-target"/></svg> Pursue</button></div></div>
+          <div class="k-card" onclick="showLeadDetail('ca')"><div class="k-card-top"><div class="k-card-co">C&amp;A Global</div><div class="k-score ks-m">72</div></div><div class="k-det">SA8000 renewal window open · 52 days</div><div class="k-tags"><span class="k-tag kt-b">SA8000</span></div><div class="k-foot"><div class="k-time"><svg class="ic" width="9" height="9"><use href="#ic-clock"/></svg> 1d ago</div><button class="k-act" onclick="event.stopPropagation();hunterContext('ca')"><svg class="ic" width="9" height="9"><use href="#ic-target"/></svg> Pursue</button></div></div>
+          <div class="k-card" onclick="showLeadDetail('target')"><div class="k-card-top"><div class="k-card-co">Target Corp.</div><div class="k-score ks-m">69</div></div><div class="k-det">Hired new Sourcing Director · Southeast Asia focus</div><div class="k-tags"><span class="k-tag kt-h">HIRE</span></div><div class="k-foot"><div class="k-time"><svg class="ic" width="9" height="9"><use href="#ic-clock"/></svg> 2d ago</div><button class="k-act" onclick="event.stopPropagation();hunterContext('target')"><svg class="ic" width="9" height="9"><use href="#ic-target"/></svg> Pursue</button></div></div>
+        </div>
+      </div>
+      <div class="kanban-col kc-eng">
+        <div class="k-col-head">
+          <div class="k-col-title"><svg class="ic" width="12" height="12" style="color:var(--orange)"><use href="#ic-send"/></svg>Engaged</div>
+          <div class="k-count">13</div>
+        </div>
+        <div class="k-cards">
+          <div class="k-card" onclick="showLeadDetail('primark')"><div class="k-card-top"><div class="k-card-co">Primark Sourcing</div><div class="k-score ks-h">94</div></div><div class="k-det">Emailed Ramona · Replied same day · BSCI samples requested</div><div class="k-tags"><span class="k-tag kt-b">BSCI</span><span class="k-tag kt-r">RFQ</span></div><div class="k-foot"><div class="k-time" style="color:var(--go)"><svg class="ic" width="9" height="9" style="color:var(--go)"><use href="#ic-check"/></svg> Active</div><button class="k-act" onclick="event.stopPropagation();hunterContext('primark')"><svg class="ic" width="9" height="9"><use href="#ic-list"/></svg> Brief</button></div></div>
+          <div class="k-card" onclick="showLeadDetail('inditex')"><div class="k-card-top"><div class="k-card-co">Inditex / Zara</div><div class="k-score ks-h">89</div></div><div class="k-det">WhatsApp sequence active · 3/5 messages sent · No reply yet</div><div class="k-tags"><span class="k-tag kt-r">RFQ</span></div><div class="k-foot"><div class="k-time"><svg class="ic" width="9" height="9"><use href="#ic-clock"/></svg> 4h ago</div><button class="k-act" onclick="event.stopPropagation();showOutreachModal('inditex')"><svg class="ic" width="9" height="9"><use href="#ic-zap"/></svg> Push</button></div></div>
+          <div class="k-card" onclick="showLeadDetail('hm')"><div class="k-card-top"><div class="k-card-co">H&amp;M Sourcing</div><div class="k-score ks-m">78</div></div><div class="k-det">LinkedIn connected · Intro sent · Pending reply</div><div class="k-tags"><span class="k-tag kt-h">HIRE</span></div><div class="k-foot"><div class="k-time"><svg class="ic" width="9" height="9"><use href="#ic-clock"/></svg> 2d ago</div><button class="k-act" onclick="event.stopPropagation();showOutreachModal('hm')"><svg class="ic" width="9" height="9"><use href="#ic-send"/></svg> Follow Up</button></div></div>
+          <div class="k-card" onclick="showLeadDetail('next')"><div class="k-card-top"><div class="k-card-co">Next plc.</div><div class="k-score ks-m">71</div></div><div class="k-det">Reply received · Interest confirmed · Meeting requested</div><div class="k-tags"><span class="k-tag kt-r">WINDOW</span><span class="k-tag kt-f">HOT</span></div><div class="k-foot"><div class="k-time"><svg class="ic" width="9" height="9"><use href="#ic-clock"/></svg> 1d ago</div><button class="k-act" onclick="event.stopPropagation();showScheduleModal('next')"><svg class="ic" width="9" height="9"><use href="#ic-calendar"/></svg> Schedule</button></div></div>
+        </div>
+      </div>
+      <div class="kanban-col kc-demo">
+        <div class="k-col-head">
+          <div class="k-col-title"><svg class="ic" width="12" height="12" style="color:var(--warn)"><use href="#ic-eye"/></svg>Demo / Call</div>
+          <div class="k-count">8</div>
+        </div>
+        <div class="k-cards">
+          <div class="k-card" onclick="showLeadDetail('uniqlo')"><div class="k-card-top"><div class="k-card-co">Uniqlo Sourcing</div><div class="k-score ks-h">91</div></div><div class="k-det">Virtual tour scheduled Feb 28 · Samples shipped DHL</div><div class="k-tags"><span class="k-tag kt-r">DEMO SET</span></div><div class="k-foot"><div class="k-time"><svg class="ic" width="9" height="9"><use href="#ic-calendar"/></svg> Feb 28</div><button class="k-act" onclick="event.stopPropagation();hunterContext('uniqlo')"><svg class="ic" width="9" height="9"><use href="#ic-list"/></svg> Prep</button></div></div>
+          <div class="k-card" onclick="showLeadDetail('ms')"><div class="k-card-top"><div class="k-card-co">Marks &amp; Spencer</div><div class="k-score ks-h">85</div></div><div class="k-det">Call done · Strong interest · Proposal requested</div><div class="k-tags"><span class="k-tag kt-b">PLAN A</span><span class="k-tag kt-f">HOT</span></div><div class="k-foot"><div class="k-time">yesterday</div><button class="k-act" onclick="event.stopPropagation();showProposalModal('ms')"><svg class="ic" width="9" height="9"><use href="#ic-brief"/></svg> Proposal</button></div></div>
+          <div class="k-card" onclick="showLeadDetail('walmart')"><div class="k-card-top"><div class="k-card-co">Walmart George</div><div class="k-score ks-m">77</div></div><div class="k-det">Intro call done · Compliance checklist sent · Awaiting review</div><div class="k-tags"><span class="k-tag kt-b">BSCI</span></div><div class="k-foot"><div class="k-time">3d ago</div><button class="k-act" onclick="event.stopPropagation();showOutreachModal('walmart')"><svg class="ic" width="9" height="9"><use href="#ic-send"/></svg> Nudge</button></div></div>
+        </div>
+      </div>
+      <div class="kanban-col kc-won">
+        <div class="k-col-head">
+          <div class="k-col-title"><svg class="ic" width="12" height="12" style="color:var(--go)"><use href="#ic-award"/></svg>Won</div>
+          <div class="k-count">9</div>
+        </div>
+        <div class="k-cards">
+          <div class="k-card" style="border-color:rgba(34,197,94,.18)" onclick="showLeadDetail('boohoo')"><div class="k-card-top"><div class="k-card-co">Boohoo Group</div><div class="k-score ks-won">3yr</div></div><div class="k-det">$480K/yr deal signed · T-shirt + polo line · BSCI certified</div><div class="k-foot"><div class="k-time"><svg class="ic" width="9" height="9" style="color:var(--go)"><use href="#ic-check"/></svg> <span style="color:var(--go)">WON</span></div><button class="k-act won" onclick="event.stopPropagation();showLeadDetail('boohoo')"><svg class="ic" width="9" height="9"><use href="#ic-eye"/></svg> View</button></div></div>
+          <div class="k-card" style="border-color:rgba(34,197,94,.18)" onclick="showLeadDetail('aldi')"><div class="k-card-top"><div class="k-card-co">ALDI UK Sourcing</div><div class="k-score ks-won">2yr</div></div><div class="k-det">$220K/yr deal · Workwear line · Q1 first delivery</div><div class="k-foot"><div class="k-time"><svg class="ic" width="9" height="9" style="color:var(--go)"><use href="#ic-check"/></svg> <span style="color:var(--go)">WON</span></div><button class="k-act won" onclick="event.stopPropagation();showLeadDetail('aldi')"><svg class="ic" width="9" height="9"><use href="#ic-eye"/></svg> View</button></div></div>
+          <div class="k-card" style="border-color:rgba(34,197,94,.18)" onclick="showLeadDetail('primark-old')"><div class="k-card-top"><div class="k-card-co">Primark (2024)</div><div class="k-score ks-won">3yr</div></div><div class="k-det">$1.2M/yr deal · Denim + knitwear · Renewed Q4</div><div class="k-foot"><div class="k-time"><svg class="ic" width="9" height="9" style="color:var(--go)"><use href="#ic-refresh"/></svg> <span style="color:var(--go)">RENEWED</span></div><button class="k-act won" onclick="event.stopPropagation();showLeadDetail('primark-old')"><svg class="ic" width="9" height="9"><use href="#ic-eye"/></svg> View</button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▸ SIGNAL FEED -->
+  <div class="view" id="view-signals">
+    <div class="sec-hdr">
+      <div class="sec-title">Signal Feed <span class="sec-count">234 this month</span></div>
+      <div class="sec-actions">
+        <div class="lt-filter" onclick="showFilterModal()">
+          <svg class="ic" width="10" height="10"><use href="#ic-filter"/></svg>Filter Signals
+        </div>
+        <button class="tb-btn fire" onclick="openHunter()">
+          <svg class="ic" width="12" height="12"><use href="#ic-target"/></svg>Ask HUNTER
+        </button>
+      </div>
+    </div>
+    <div class="metric-row" style="margin-bottom:20px">
+      <div class="metric-mini" onclick="filterSignalView('strike')" style="cursor:pointer">
+        <div class="mm-n" style="color:var(--orange)">12</div>
+        <div class="mm-l">STRIKE-LEVEL</div>
+        <div class="mm-d up"><svg class="ic" width="9" height="9"><use href="#ic-zap"/></svg> Needs action</div>
+      </div>
+      <div class="metric-mini" onclick="filterSignalView('monitor')" style="cursor:pointer">
+        <div class="mm-n" style="color:var(--warn)">8</div>
+        <div class="mm-l">MONITOR LEVEL</div>
+        <div class="mm-d up"><svg class="ic" width="9" height="9"><use href="#ic-trending"/></svg> 3 new today</div>
+      </div>
+      <div class="metric-mini" onclick="switchView('compliance',null)" style="cursor:pointer">
+        <div class="mm-n" style="color:var(--teal)">27</div>
+        <div class="mm-l">COMPLIANCE WINDOWS</div>
+        <div class="mm-d dn"><svg class="ic" width="9" height="9"><use href="#ic-warn"/></svg> 4 urgent</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Company</th><th>Signal Type</th><th>Signal Detail</th><th>Urgency</th><th>Kill Score</th><th>Window</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr onclick="showLeadDetail('primark')"><td><div class="lead-co-cell"><div class="lead-av">PR</div><div><div class="lead-name">Primark Sourcing</div><div class="lead-type">UK · Fast Fashion</div></div></div></td><td><span class="mini-tag mt-bsci">COMPLIANCE</span></td><td style="font-size:11px;color:var(--s500)">BSCI audit window open · SS2027 factory list</td><td><div class="urg-tag urg-crit"><svg class="ic" width="9" height="9"><use href="#ic-zap"/></svg> CRITICAL</div></td><td><span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--orange)">94</span></td><td style="font-family:var(--mono);font-size:10px;color:var(--orange);font-weight:600">38 days</td><td onclick="event.stopPropagation()"><button class="act-btn" onclick="hunterContext('primark')">STRIKE NOW</button></td></tr>
+          <tr onclick="showLeadDetail('inditex')"><td><div class="lead-co-cell"><div class="lead-av">IZ</div><div><div class="lead-name">Inditex / Zara</div><div class="lead-type">ES · Fast Fashion</div></div></div></td><td><span class="mini-tag mt-rfq">RFQ</span></td><td style="font-size:11px;color:var(--s500)">RFQ activity detected · knitwear · Bangladesh preferred</td><td><div class="urg-tag urg-high"><svg class="ic" width="9" height="9"><use href="#ic-target"/></svg> URGENT</div></td><td><span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--orange)">89</span></td><td style="font-family:var(--mono);font-size:10px;color:var(--orange);font-weight:600">~5 days</td><td onclick="event.stopPropagation()"><button class="act-btn" onclick="showOutreachModal('inditex')">ATTACK</button></td></tr>
+          <tr onclick="showLeadDetail('asos')"><td><div class="lead-co-cell"><div class="lead-av">AS</div><div><div class="lead-name">ASOS Sourcing</div><div class="lead-type">UK · Online Fashion</div></div></div></td><td><span class="mini-tag mt-bsci">COMPLIANCE</span></td><td style="font-size:11px;color:var(--s500)">BSCI audit booking Q3 2026 · Bangladesh factories</td><td><div class="urg-tag urg-high"><svg class="ic" width="9" height="9"><use href="#ic-shield"/></svg> HIGH</div></td><td><span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--orange)">86</span></td><td style="font-family:var(--mono);font-size:10px;color:var(--warn);font-weight:600">62 days</td><td onclick="event.stopPropagation()"><button class="act-btn" onclick="hunterContext('asos')">PURSUE</button></td></tr>
+          <tr onclick="showLeadDetail('hm')"><td><div class="lead-co-cell"><div class="lead-av">HM</div><div><div class="lead-name">H&amp;M Global</div><div class="lead-type">SE · Fast Fashion</div></div></div></td><td><span class="mini-tag mt-hire">HIRING</span></td><td style="font-size:11px;color:var(--s500)">Compliance Manager hired · Dhaka office</td><td><div class="urg-tag urg-med"><svg class="ic" width="9" height="9"><use href="#ic-user-plus"/></svg> MEDIUM</div></td><td><span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--teal)">78</span></td><td style="font-family:var(--mono);font-size:10px;color:var(--teal);font-weight:600">~30 days</td><td onclick="event.stopPropagation()"><button class="act-btn teal" onclick="showOutreachModal('hm')">MONITOR</button></td></tr>
+          <tr onclick="showLeadDetail('next')"><td><div class="lead-co-cell"><div class="lead-av">NX</div><div><div class="lead-name">Next plc.</div><div class="lead-type">UK · Value Retail</div></div></div></td><td><span class="mini-tag mt-rfq">WINDOW</span></td><td style="font-size:11px;color:var(--s500)">Factory approval window open · Supplier portal active</td><td><div class="urg-tag urg-act"><svg class="ic" width="9" height="9"><use href="#ic-scan"/></svg> ACTIVE</div></td><td><span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--teal)">71</span></td><td style="font-family:var(--mono);font-size:10px;color:var(--teal);font-weight:600">45 days</td><td onclick="event.stopPropagation()"><button class="act-btn teal" onclick="showOutreachModal('next')">APPLY NOW</button></td></tr>
+          <tr onclick="showLeadDetail('ca')"><td><div class="lead-co-cell"><div class="lead-av">CA</div><div><div class="lead-name">C&amp;A Global Sourcing</div><div class="lead-type">NL · Value Fashion</div></div></div></td><td><span class="mini-tag mt-bsci">COMPLIANCE</span></td><td style="font-size:11px;color:var(--s500)">SA8000 renewal window · 52 days · Bangladesh preferred</td><td><div class="urg-tag urg-med"><svg class="ic" width="9" height="9"><use href="#ic-shield"/></svg> MEDIUM</div></td><td><span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--teal)">72</span></td><td style="font-family:var(--mono);font-size:10px;color:var(--warn);font-weight:600">52 days</td><td onclick="event.stopPropagation()"><button class="act-btn teal" onclick="hunterContext('ca')">QUEUE</button></td></tr>
+          <tr onclick="showLeadDetail('target')"><td><div class="lead-co-cell"><div class="lead-av">TG</div><div><div class="lead-name">Target Corporation</div><div class="lead-type">US · Mass Retail</div></div></div></td><td><span class="mini-tag mt-hire">HIRING</span></td><td style="font-size:11px;color:var(--s500)">New Sourcing Director hired · Southeast Asia + South Asia</td><td><div class="urg-tag urg-low"><svg class="ic" width="9" height="9"><use href="#ic-eye"/></svg> LOW</div></td><td><span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--warn)">64</span></td><td style="font-family:var(--mono);font-size:10px;color:var(--s500);font-weight:600">Unknown</td><td onclick="event.stopPropagation()"><button class="act-btn" onclick="hunterContext('target')">RESEARCH</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ▸ ANALYTICS -->
+  <div class="view" id="view-analytics">
+    <div class="sec-hdr">
+      <div class="sec-title">Analytics <span class="sec-count">Feb 2026</span></div>
+      <div class="sec-actions">
+        <div class="lt-tabs">
+          <div class="lt-tab active" onclick="switchAnalyticsPeriod('30',this)">30 Days</div>
+          <div class="lt-tab" onclick="switchAnalyticsPeriod('90',this)">90 Days</div>
+          <div class="lt-tab" onclick="switchAnalyticsPeriod('all',this)">All Time</div>
+        </div>
+        <button class="tb-btn ghost" onclick="exportAnalytics()">
+          <svg class="ic" width="12" height="12"><use href="#ic-download"/></svg>Export
+        </button>
+      </div>
+    </div>
+    <div class="metric-row">
+      <div class="metric-mini"><div class="mm-n">234</div><div class="mm-l">Signals Detected</div><div class="mm-d up"><svg class="ic" width="9" height="9"><use href="#ic-trending"/></svg> +42% vs Jan</div></div>
+      <div class="metric-mini"><div class="mm-n" style="color:var(--orange)">89</div><div class="mm-l">Outreach Sent</div><div class="mm-d up"><svg class="ic" width="9" height="9"><use href="#ic-trending"/></svg> +31% vs Jan</div></div>
+      <div class="metric-mini"><div class="mm-n" style="color:var(--go)">31%</div><div class="mm-l">Reply Rate</div><div class="mm-d up"><svg class="ic" width="9" height="9"><use href="#ic-trending"/></svg> +12pp vs baseline</div></div>
+    </div>
+    <div class="analytics-grid">
+      <div class="chart-card">
+        <div class="chart-title">Signals by Week</div>
+        <div class="chart-sub">Compliance, RFQ, and hiring signals detected</div>
+        <div class="bar-chart">
+          <div class="bar-col"><div class="bar-fill" style="height:60px"><div class="bar-val">48</div></div><div class="bar-lbl">W1</div></div>
+          <div class="bar-col"><div class="bar-fill" style="height:75px"><div class="bar-val">62</div></div><div class="bar-lbl">W2</div></div>
+          <div class="bar-col"><div class="bar-fill" style="height:55px"><div class="bar-val">45</div></div><div class="bar-lbl">W3</div></div>
+          <div class="bar-col"><div class="bar-fill" style="height:95px"><div class="bar-val">79</div></div><div class="bar-lbl">W4</div></div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Pipeline Value (USD)</div>
+        <div class="chart-sub">Active pipeline across all stages</div>
+        <div class="bar-chart">
+          <div class="bar-col"><div class="bar-fill teal-bar" style="height:40px"><div class="bar-val">$1.2M</div></div><div class="bar-lbl">Nov</div></div>
+          <div class="bar-col"><div class="bar-fill teal-bar" style="height:55px"><div class="bar-val">$1.6M</div></div><div class="bar-lbl">Dec</div></div>
+          <div class="bar-col"><div class="bar-fill teal-bar" style="height:68px"><div class="bar-val">$1.9M</div></div><div class="bar-lbl">Jan</div></div>
+          <div class="bar-col"><div class="bar-fill teal-bar" style="height:88px"><div class="bar-val">$2.4M</div></div><div class="bar-lbl">Feb</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <div class="lt-head"><div class="sec-title" style="margin:0;font-size:14px">Outreach Performance by Channel</div></div>
+      <table>
+        <thead><tr><th>Channel</th><th>Sent</th><th>Delivered</th><th>Opened</th><th>Replied</th><th>Reply Rate</th><th>Meetings</th></tr></thead>
+        <tbody>
+          <tr onclick="showChannelDetail('whatsapp')"><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:6px;background:rgba(37,211,102,.12);display:flex;align-items:center;justify-content:center"><svg class="ic" width="13" height="13" style="color:#25D366"><use href="#ic-wp"/></svg></div><span style="font-size:12px;font-weight:500">WhatsApp (Bengali)</span></div></td><td style="font-family:var(--mono);font-size:11px">38</td><td style="font-family:var(--mono);font-size:11px;color:var(--go)">37 (97%)</td><td style="font-family:var(--mono);font-size:11px;color:var(--go)">35 (92%)</td><td style="font-family:var(--mono);font-size:11px;color:var(--orange)">14 (37%)</td><td><span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--go)">37%</span></td><td style="font-family:var(--mono);font-size:11px;color:var(--teal)">7</td></tr>
+          <tr onclick="showChannelDetail('email')"><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:6px;background:var(--orange-10);display:flex;align-items:center;justify-content:center"><svg class="ic" width="13" height="13" style="color:var(--orange)"><use href="#ic-mail"/></svg></div><span style="font-size:12px;font-weight:500">Email (English)</span></div></td><td style="font-family:var(--mono);font-size:11px">32</td><td style="font-family:var(--mono);font-size:11px;color:var(--go)">31 (97%)</td><td style="font-family:var(--mono);font-size:11px;color:var(--teal)">19 (59%)</td><td style="font-family:var(--mono);font-size:11px;color:var(--orange)">8 (25%)</td><td><span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--teal)">25%</span></td><td style="font-family:var(--mono);font-size:11px;color:var(--teal)">4</td></tr>
+          <tr onclick="showChannelDetail('linkedin')"><td><div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:6px;background:rgba(10,102,194,.15);display:flex;align-items:center;justify-content:center"><svg class="ic" width="13" height="13" style="color:#0A66C2"><use href="#ic-li"/></svg></div><span style="font-size:12px;font-weight:500">LinkedIn</span></div></td><td style="font-family:var(--mono);font-size:11px">19</td><td style="font-family:var(--mono);font-size:11px;color:var(--teal)">18 (95%)</td><td style="font-family:var(--mono);font-size:11px;color:var(--teal)">13 (68%)</td><td style="font-family:var(--mono);font-size:11px;color:var(--warn)">4 (21%)</td><td><span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--warn)">21%</span></td><td style="font-family:var(--mono);font-size:11px;color:var(--teal)">1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ▸ OUTREACH -->
+  <div class="view" id="view-outreach">
+    <div class="sec-hdr">
+      <div class="sec-title">Outreach Manager <span class="sec-count">89 sent</span></div>
+      <div class="sec-actions">
+        <button class="tb-btn ghost" onclick="showNewSequenceModal()">
+          <svg class="ic" width="12" height="12"><use href="#ic-plus"/></svg>New Sequence
+        </button>
+        <button class="tb-btn fire" onclick="hunterContext('outreach')">
+          <svg class="ic" width="12" height="12"><use href="#ic-target"/></svg>Generate with HUNTER
+        </button>
+      </div>
+    </div>
+    <div class="outreach-grid">
+      <div>
+        <div class="table-wrap" style="margin-bottom:0">
+          <div class="lt-head"><div class="sec-title" style="margin:0;font-size:14px">Active Sequences</div><button class="tb-btn ghost" style="margin-left:auto;height:28px;font-size:10px" onclick="showNewSequenceModal()"><svg class="ic" width="10" height="10"><use href="#ic-plus"/></svg>Add</button></div>
+          <div style="padding:14px;display:flex;flex-direction:column;gap:10px">
+            <div class="seq-item">
+              <div class="seq-head"><div class="seq-name">Primark BSCI Sequence</div><div class="status-tag st-strike"><span class="st-dot"></span>ACTIVE</div></div>
+              <div style="font-size:11px;color:var(--s500);margin-bottom:10px;display:flex;align-items:center;gap:6px"><svg class="ic" width="11" height="11"><use href="#ic-wp"/></svg>WhatsApp → Email → LinkedIn · Ramona Khalid</div>
+              <div class="seq-bar-wrap"><div class="seq-step done"></div><div class="seq-step done"></div><div class="seq-step done"></div><div class="seq-step active-step"></div><div class="seq-step"></div></div>
+              <div class="seq-meta">STEP 4/5 · Next: Email follow-up in 2 days</div>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="act-btn" onclick="showOutreachModal('primark')"><svg class="ic" width="9" height="9"><use href="#ic-eye"/></svg> View Steps</button>
+                <button class="act-btn teal" onclick="pauseSequence('primark')"><svg class="ic" width="9" height="9"><use href="#ic-clock"/></svg> Pause</button>
+              </div>
+            </div>
+            <div class="seq-item">
+              <div class="seq-head"><div class="seq-name">Inditex/Zara RFQ Push</div><div class="status-tag st-watch"><span class="st-dot"></span>RUNNING</div></div>
+              <div style="font-size:11px;color:var(--s500);margin-bottom:10px;display:flex;align-items:center;gap:6px"><svg class="ic" width="11" height="11"><use href="#ic-wp"/></svg>WhatsApp sequence · Carlos Vidal</div>
+              <div class="seq-bar-wrap"><div class="seq-step done"></div><div class="seq-step done"></div><div class="seq-step done"></div><div class="seq-step"></div><div class="seq-step"></div></div>
+              <div class="seq-meta">STEP 3/5 · Awaiting reply · 4h elapsed</div>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="act-btn" onclick="showOutreachModal('inditex')"><svg class="ic" width="9" height="9"><use href="#ic-zap"/></svg> Accelerate</button>
+                <button class="act-btn teal" onclick="pauseSequence('inditex')"><svg class="ic" width="9" height="9"><use href="#ic-clock"/></svg> Pause</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="table-wrap">
+          <div class="lt-head"><div class="sec-title" style="margin:0;font-size:14px">Recent Replies <span class="sec-count" style="background:var(--go10);color:var(--go)">2 new</span></div></div>
+          <div style="padding:14px;display:flex;flex-direction:column;gap:10px">
+            <div class="reply-item">
+              <div class="reply-head"><div class="reply-dot"></div><div class="reply-who">Ramona Khalid, Primark</div><div class="reply-when"><svg class="ic" width="9" height="9"><use href="#ic-wp"/></svg> 2h ago</div></div>
+              <div class="reply-text">"Interested. Please send BSCI certificate and capacity sheet. We're reviewing factories for SS2027."</div>
+              <div style="display:flex;gap:8px">
+                <button class="act-btn" onclick="hunterContext('primark-reply')"><svg class="ic" width="9" height="9"><use href="#ic-target"/></svg> Draft Reply</button>
+                <button class="act-btn teal" onclick="showLeadDetail('primark')"><svg class="ic" width="9" height="9"><use href="#ic-eye"/></svg> View Lead</button>
+              </div>
+            </div>
+            <div class="reply-item">
+              <div class="reply-head"><div class="reply-dot"></div><div class="reply-who">James Clarke, Next plc.</div><div class="reply-when"><svg class="ic" width="9" height="9"><use href="#ic-mail"/></svg> 1d ago</div></div>
+              <div class="reply-text">"Thanks for reaching out. We'd be happy to schedule a call. Can you do next week?"</div>
+              <div style="display:flex;gap:8px">
+                <button class="act-btn" onclick="showScheduleModal('next')"><svg class="ic" width="9" height="9"><use href="#ic-calendar"/></svg> Book Call</button>
+                <button class="act-btn teal" onclick="showLeadDetail('next')"><svg class="ic" width="9" height="9"><use href="#ic-eye"/></svg> View Lead</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▸ CONTACTS -->
+  <div class="view" id="view-contacts">
+    <div class="sec-hdr">
+      <div class="sec-title">Contacts <span class="sec-count">128</span></div>
+      <div class="sec-actions">
+        <button class="tb-btn ghost" onclick="exportCSV()"><svg class="ic" width="12" height="12"><use href="#ic-download"/></svg>Export</button>
+        <button class="tb-btn fire" onclick="showNewLeadModal()"><svg class="ic" width="12" height="12"><use href="#ic-plus"/></svg>Add Contact</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Contact</th><th>Company</th><th>Role</th><th>Channel</th><th>Last Activity</th><th>Lead Score</th><th></th></tr></thead>
+        <tbody>
+          <tr onclick="showLeadDetail('primark')"><td><div class="lead-co-cell"><div class="lead-av">RK</div><div><div class="lead-name">Ramona Khalid</div><div class="lead-type">+44 7911 xxxxxx</div></div></div></td><td style="font-size:12px">Primark Sourcing</td><td style="font-size:11px;color:var(--s500)">Compliance Manager</td><td><div style="display:flex;align-items:center;gap:5px;font-size:11px"><svg class="ic" width="11" height="11" style="color:#25D366"><use href="#ic-wp"/></svg> WhatsApp</div></td><td style="font-family:var(--mono);font-size:10px;color:var(--go)">Active · 2h ago</td><td><span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--orange)">94</span></td><td onclick="event.stopPropagation()"><button class="act-btn" onclick="hunterContext('primark')">Contact</button></td></tr>
+          <tr onclick="showLeadDetail('inditex')"><td><div class="lead-co-cell"><div class="lead-av">CV</div><div><div class="lead-name">Carlos Vidal</div><div class="lead-type">c.vidal@inditex.com</div></div></div></td><td style="font-size:12px">Inditex / Zara</td><td style="font-size:11px;color:var(--s500)">Head of Sourcing</td><td><div style="display:flex;align-items:center;gap:5px;font-size:11px"><svg class="ic" width="11" height="11" style="color:var(--orange)"><use href="#ic-mail"/></svg> Email</div></td><td style="font-family:var(--mono);font-size:10px;color:var(--s500)">4h ago</td><td><span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--orange)">89</span></td><td onclick="event.stopPropagation()"><button class="act-btn" onclick="showOutreachModal('inditex')">Outreach</button></td></tr>
+          <tr onclick="showLeadDetail('hm')"><td><div class="lead-co-cell"><div class="lead-av">LB</div><div><div class="lead-name">Lena Bergstrom</div><div class="lead-type">LinkedIn</div></div></div></td><td style="font-size:12px">H&M Global</td><td style="font-size:11px;color:var(--s500)">Compliance Manager</td><td><div style="display:flex;align-items:center;gap:5px;font-size:11px"><svg class="ic" width="11" height="11" style="color:#0A66C2"><use href="#ic-li"/></svg> LinkedIn</div></td><td style="font-family:var(--mono);font-size:10px;color:var(--s500)">2d ago</td><td><span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--teal)">78</span></td><td onclick="event.stopPropagation()"><button class="act-btn teal" onclick="showOutreachModal('hm')">Outreach</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ▸ COMPLIANCE -->
+  <div class="view" id="view-compliance">
+    <div class="sec-hdr">
+      <div class="sec-title">Compliance Calendar <span class="sec-count">27 windows</span></div>
+      <div class="sec-actions">
+        <button class="tb-btn ghost" onclick="exportCSV()"><svg class="ic" width="12" height="12"><use href="#ic-download"/></svg>Export</button>
+        <button class="tb-btn fire" onclick="openHunter()"><svg class="ic" width="12" height="12"><use href="#ic-target"/></svg>HUNTER Analysis</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+      <div class="smc" onclick="showComplianceDetail('primark-bsci')" style="cursor:pointer">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <div style="width:48px;height:48px;border-radius:var(--r8);background:var(--orange-10);border:1px solid var(--orange-20);display:flex;align-items:center;justify-content:center"><svg class="ic" width="20" height="20" style="color:var(--orange)"><use href="#ic-shield"/></svg></div>
+          <div><div class="countdown cd-urgent" data-days="38" id="cd-primark"><span class="cd-num">38</span> DAYS</div><div style="font-size:10px;color:var(--s500)">BSCI AUDIT WINDOW</div></div>
+        </div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">Primark SS2027</div>
+        <div style="font-size:11px;color:var(--s500)">SS2027 factory approval · Certification review required</div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="act-btn" onclick="event.stopPropagation();hunterContext('primark')" style="flex:1">HUNTER Strategy</button>
+          <button class="act-btn teal" onclick="event.stopPropagation();showComplianceDetail('primark-bsci')" style="flex:1">View Details</button>
+        </div>
+      </div>
+      <div class="smc" onclick="showComplianceDetail('asos-bsci')" style="cursor:pointer">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <div style="width:48px;height:48px;border-radius:var(--r8);background:var(--orange-10);border:1px solid var(--orange-20);display:flex;align-items:center;justify-content:center"><svg class="ic" width="20" height="20" style="color:var(--orange)"><use href="#ic-shield"/></svg></div>
+          <div><div class="countdown cd-warn" data-days="62" id="cd-asos"><span class="cd-num">62</span> DAYS</div><div style="font-size:10px;color:var(--s500)">BSCI + GOTS</div></div>
+        </div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">ASOS Q3 Audit</div>
+        <div style="font-size:11px;color:var(--s500)">Booking window open · Q3 2026 Bangladesh factories</div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="act-btn" onclick="event.stopPropagation();hunterContext('asos')" style="flex:1">HUNTER Strategy</button>
+          <button class="act-btn teal" onclick="event.stopPropagation();showComplianceDetail('asos-bsci')" style="flex:1">View Details</button>
+        </div>
+      </div>
+      <div class="smc" onclick="showComplianceDetail('hm-higg')" style="cursor:pointer">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <div style="width:48px;height:48px;border-radius:var(--r8);background:var(--teal-10);border:1px solid var(--teal-20);display:flex;align-items:center;justify-content:center"><svg class="ic" width="20" height="20" style="color:var(--teal)"><use href="#ic-check-circle"/></svg></div>
+          <div><div class="countdown cd-ok" data-days="90" id="cd-hm"><span class="cd-num">90</span> DAYS</div><div style="font-size:10px;color:var(--s500)">Higg FEM + SA8000</div></div>
+        </div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">H&M Supplier Screen</div>
+        <div style="font-size:11px;color:var(--s500)">Annual screening cycle · Higg FEM required</div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="act-btn teal" onclick="event.stopPropagation();hunterContext('hm')" style="flex:1">Prepare Docs</button>
+          <button class="act-btn teal" onclick="event.stopPropagation();showComplianceDetail('hm-higg')" style="flex:1">View Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▸ SETTINGS -->
+  <div class="view" id="view-settings">
+    <div class="sec-hdr"><div class="sec-title">Settings</div></div>
+    <div class="settings-grid">
+      <div class="settings-nav">
+        <div class="sn-item active" onclick="switchSettingsTab(this,'factory')"><svg class="ic" width="13" height="13"><use href="#ic-brief"/></svg>Factory Profile</div>
+        <div class="sn-item" onclick="switchSettingsTab(this,'team')"><svg class="ic" width="13" height="13"><use href="#ic-users"/></svg>Team</div>
+        <div class="sn-item" onclick="switchSettingsTab(this,'hunter')"><svg class="ic" width="13" height="13"><use href="#ic-target"/></svg>HUNTER Config</div>
+        <div class="sn-item" onclick="switchSettingsTab(this,'compliance')"><svg class="ic" width="13" height="13"><use href="#ic-shield"/></svg>Compliance</div>
+        <div class="sn-item" onclick="switchSettingsTab(this,'integrations')"><svg class="ic" width="13" height="13"><use href="#ic-share"/></svg>Integrations</div>
+        <div class="sn-item" onclick="switchSettingsTab(this,'billing')"><svg class="ic" width="13" height="13"><use href="#ic-card"/></svg>Billing</div>
+      </div>
+      <div class="settings-content">
+
+        <!-- Factory Profile Tab -->
+        <div id="stab-factory" class="settings-panel active">
+          <div class="sp-title">Factory Profile</div>
+          <div class="form-row-2">
+            <div class="form-row"><div class="form-lbl">Factory Name</div><input class="form-input" value="Delta Textiles Ltd."/></div>
+            <div class="form-row"><div class="form-lbl">Country</div><input class="form-input" value="Bangladesh"/></div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-row"><div class="form-lbl">Capacity (units/month)</div><input class="form-input" value="450,000"/></div>
+            <div class="form-row"><div class="form-lbl">Product Categories</div><input class="form-input" value="T-shirt, Knitwear, Denim"/></div>
+          </div>
+          <div class="form-row"><div class="form-lbl">Certifications Held</div><input class="form-input" value="BSCI, SA8000, OEKO-TEX, WRAP"/></div>
+          <div class="form-row"><div class="form-lbl">Target Buyers (keywords)</div><input class="form-input" value="UK fast fashion, EU sustainable, US value retail"/></div>
+          <div class="form-row"><div class="form-lbl">MOQ per Style</div><input class="form-input" value="1,200 pieces"/></div>
+          <div class="form-row"><div class="form-lbl">Lead Time (days ex-factory)</div><input class="form-input" value="90 days"/></div>
+          <div style="display:flex;gap:10px;margin-top:6px">
+            <button class="save-btn" onclick="saveSettings()"><svg class="ic" width="14" height="14"><use href="#ic-check"/></svg>Save Profile</button>
+            <button class="tb-btn ghost" onclick="hunterAction('brief')" style="flex:1"><svg class="ic" width="12" height="12"><use href="#ic-target"/></svg>Update HUNTER with Profile</button>
+          </div>
+        </div>
+
+        <!-- Team Tab -->
+        <div id="stab-team" class="settings-panel">
+          <div class="sp-title">Team Management</div>
+          <div style="margin-bottom:16px">
+            <div class="team-member">
+              <div class="tm-av">RK</div>
+              <div style="flex:1"><div class="tm-name">Rafiqul Karim</div><div class="tm-role">VP Sales · r.karim@deltatextiles.com</div></div>
+              <span class="tm-badge admin">Owner</span>
+            </div>
+            <div class="team-member">
+              <div class="tm-av teal">MA</div>
+              <div style="flex:1"><div class="tm-name">Mohammad Ali</div><div class="tm-role">Sales Executive · m.ali@deltatextiles.com</div></div>
+              <span class="tm-badge">Agent</span>
+              <button class="int-btn" style="margin-left:8px" onclick="toast('info','Permissions','Role management coming in Q2 2026')">Manage</button>
+            </div>
+            <div class="team-member">
+              <div class="tm-av" style="background:linear-gradient(135deg,var(--teal),#3a8a8d)">SK</div>
+              <div style="flex:1"><div class="tm-name">Sadia Khan</div><div class="tm-role">Compliance Officer · s.khan@deltatextiles.com</div></div>
+              <span class="tm-badge">Viewer</span>
+              <button class="int-btn" style="margin-left:8px" onclick="toast('info','Permissions','Role management coming in Q2 2026')">Manage</button>
+            </div>
+          </div>
+          <button class="save-btn" onclick="showModal({title:'Invite Team Member',icon:'ic-user-plus',body:'<div class=\'m-form-row\'><div class=\'m-lbl\'>Email Address</div><input class=\'m-input\' placeholder=\'colleague@company.com\'/></div><div class=\'m-form-row\'><div class=\'m-lbl\'>Role</div><select class=\'m-select\'><option>Agent</option><option>Viewer</option><option>Admin</option></select></div>',actions:[{label:\'Cancel\',cls:\'ghost\',action:closeModal},{label:\'Send Invite\',cls:\'fire\',icon:\'ic-send\',action:()=>{closeModal();toast(\'success\',\'Invite Sent\',\'Team invite email delivered\')}}]})">
+            <svg class="ic" width="14" height="14"><use href="#ic-user-plus"/></svg>Invite Team Member
+          </button>
+        </div>
+
+        <!-- HUNTER Config Tab -->
+        <div id="stab-hunter" class="settings-panel">
+          <div class="sp-title">HUNTER Configuration</div>
+          <div class="hc-section">
+            <div class="hc-title">Outreach Persona</div>
+            <div class="hc-row">
+              <div><div class="hc-label">Message Tone</div><div class="hc-sub">How HUNTER writes your outreach messages</div></div>
+              <div style="display:flex;gap:6px">
+                <div class="tone-chip active" onclick="activateTone(this)">Professional</div>
+                <div class="tone-chip" onclick="activateTone(this)">Urgent</div>
+                <div class="tone-chip" onclick="activateTone(this)">Friendly</div>
+              </div>
+            </div>
+            <div class="hc-row">
+              <div><div class="hc-label">Primary Language</div><div class="hc-sub">Default language for outreach</div></div>
+              <select class="hc-select" onchange="toast('info','Language Updated','HUNTER will use this language for future outreach')">
+                <option>English (UK)</option><option>Bengali</option><option>English (US)</option><option>Hindi</option>
+              </select>
+            </div>
+            <div class="hc-row">
+              <div><div class="hc-label">WhatsApp Auto-Send</div><div class="hc-sub">Allow HUNTER to send pre-approved sequences automatically</div></div>
+              <div class="toggle-sw" onclick="toggleSwitch(this)"></div>
+            </div>
+            <div class="hc-row">
+              <div><div class="hc-label">Auto-Rank Leads Daily</div><div class="hc-sub">HUNTER recalculates kill scores every morning</div></div>
+              <div class="toggle-sw on" onclick="toggleSwitch(this)"></div>
+            </div>
+          </div>
+          <div class="hc-section">
+            <div class="hc-title">Signal Detection</div>
+            <div class="hc-row">
+              <div><div class="hc-label">BSCI Compliance Windows</div></div>
+              <div class="toggle-sw on" onclick="toggleSwitch(this)"></div>
+            </div>
+            <div class="hc-row">
+              <div><div class="hc-label">RFQ Activity Detection</div></div>
+              <div class="toggle-sw on" onclick="toggleSwitch(this)"></div>
+            </div>
+            <div class="hc-row">
+              <div><div class="hc-label">Hiring / Org Change Signals</div></div>
+              <div class="toggle-sw on" onclick="toggleSwitch(this)"></div>
+            </div>
+            <div class="hc-row">
+              <div><div class="hc-label">Funding Round Detection</div></div>
+              <div class="toggle-sw" onclick="toggleSwitch(this)"></div>
+            </div>
+          </div>
+          <button class="save-btn" onclick="saveSettings()"><svg class="ic" width="14" height="14"><use href="#ic-check"/></svg>Save HUNTER Config</button>
+        </div>
+
+        <!-- Compliance Tab -->
+        <div id="stab-compliance" class="settings-panel">
+          <div class="sp-title">Certification Status</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+            <div class="team-member"><div style="width:36px;height:36px;border-radius:var(--r8);background:var(--go10);border:1px solid rgba(34,197,94,.2);display:flex;align-items:center;justify-content:center"><svg class="ic" width="16" height="16" style="color:var(--go)"><use href="#ic-check-circle"/></svg></div><div style="flex:1"><div class="tm-name">BSCI</div><div class="tm-role">Audit valid until December 2026</div></div><span class="tm-badge" style="background:var(--go10);color:var(--go);border-color:rgba(34,197,94,.2)">VALID</span></div>
+            <div class="team-member"><div style="width:36px;height:36px;border-radius:var(--r8);background:var(--go10);border:1px solid rgba(34,197,94,.2);display:flex;align-items:center;justify-content:center"><svg class="ic" width="16" height="16" style="color:var(--go)"><use href="#ic-check-circle"/></svg></div><div style="flex:1"><div class="tm-name">SA8000</div><div class="tm-role">Certificate valid until August 2026</div></div><span class="tm-badge" style="background:var(--go10);color:var(--go);border-color:rgba(34,197,94,.2)">VALID</span></div>
+            <div class="team-member"><div style="width:36px;height:36px;border-radius:var(--r8);background:var(--go10);border:1px solid rgba(34,197,94,.2);display:flex;align-items:center;justify-content:center"><svg class="ic" width="16" height="16" style="color:var(--go)"><use href="#ic-check-circle"/></svg></div><div style="flex:1"><div class="tm-name">WRAP Platinum</div><div class="tm-role">Certificate valid until March 2027</div></div><span class="tm-badge" style="background:var(--go10);color:var(--go);border-color:rgba(34,197,94,.2)">VALID</span></div>
+            <div class="team-member"><div style="width:36px;height:36px;border-radius:var(--r8);background:var(--warn10);border:1px solid rgba(234,179,8,.2);display:flex;align-items:center;justify-content:center"><svg class="ic" width="16" height="16" style="color:var(--warn)"><use href="#ic-clock"/></svg></div><div style="flex:1"><div class="tm-name">GOTS</div><div class="tm-role">Organic textile certification — not yet held</div></div><span class="tm-badge" style="background:var(--warn10);color:var(--warn);border-color:rgba(234,179,8,.2)">MISSING</span></div>
+          </div>
+          <button class="save-btn" onclick="toast('info','Certification Upload','Document upload portal coming in Q2 2026')"><svg class="ic" width="14" height="14"><use href="#ic-plus"/></svg>Upload Certificate</button>
+        </div>
+
+        <!-- Integrations Tab -->
+        <div id="stab-integrations" class="settings-panel">
+          <div class="sp-title">Integrations</div>
+          <div class="int-item">
+            <div class="int-logo" style="background:#25D366;color:white">WA</div>
+            <div style="flex:1"><div class="int-name">WhatsApp Business API</div><div class="int-desc">Send and receive WhatsApp messages through HUNTER</div></div>
+            <span class="int-status connected">Connected</span>
+            <button class="int-btn" onclick="toast('info','WhatsApp','Business API configured for Delta Textiles. +880 1712-xxxxxx')">Configure</button>
+          </div>
+          <div class="int-item">
+            <div class="int-logo" style="background:#0A66C2;color:white">Li</div>
+            <div style="flex:1"><div class="int-name">LinkedIn Sales Navigator</div><div class="int-desc">Surface hiring signals and buyer activity</div></div>
+            <span class="int-status connected">Connected</span>
+            <button class="int-btn" onclick="toast('info','LinkedIn','Connected as Rafiqul Karim')">Configure</button>
+          </div>
+          <div class="int-item">
+            <div class="int-logo" style="background:#FF6B35;color:white">HS</div>
+            <div style="flex:1"><div class="int-name">HubSpot CRM</div><div class="int-desc">Sync leads and deals to your HubSpot pipeline</div></div>
+            <span class="int-status disconnected">Not Connected</span>
+            <button class="int-btn" onclick="toast('info','HubSpot','Click Connect in HubSpot to authorize LeadX API access')">Connect</button>
+          </div>
+          <div class="int-item">
+            <div class="int-logo" style="background:#1F8EFA;color:white">AP</div>
+            <div style="flex:1"><div class="int-name">Apollo.io</div><div class="int-desc">Enrich lead profiles with contact data</div></div>
+            <span class="int-status disconnected">Not Connected</span>
+            <button class="int-btn" onclick="toast('info','Apollo','API key integration coming Q2 2026')">Connect</button>
+          </div>
+          <div class="int-item">
+            <div class="int-logo" style="background:var(--navy-600);border:1px solid var(--border)"><svg class="ic" width="16" height="16" style="color:var(--orange)"><use href="#ic-mail"/></svg></div>
+            <div style="flex:1"><div class="int-name">Gmail / Outlook</div><div class="int-desc">Send outreach emails from your company address</div></div>
+            <span class="int-status error">Auth Error</span>
+            <button class="int-btn" onclick="toast('warn','Email Auth','Re-authenticate your Gmail to restore email sending')">Reconnect</button>
+          </div>
+        </div>
+
+        <!-- Billing Tab -->
+        <div id="stab-billing" class="settings-panel">
+          <div class="sp-title">Billing & Plan</div>
+          <div class="bill-plan">
+            <div class="bill-plan-name">Strike Plan</div>
+            <div class="bill-price">$299<span style="font-size:14px;color:var(--s500)">/month</span></div>
+            <div style="font-size:11px;color:var(--s500);margin-bottom:14px">Next billing: March 24, 2026 · Visa ····4242</div>
+            <div class="bill-feat"><svg class="ic" width="13" height="13" style="color:var(--go)"><use href="#ic-check-circle"/></svg>47 active leads tracked</div>
+            <div class="bill-feat"><svg class="ic" width="13" height="13" style="color:var(--go)"><use href="#ic-check-circle"/></svg>HUNTER AI copilot — Garment Skill</div>
+            <div class="bill-feat"><svg class="ic" width="13" height="13" style="color:var(--go)"><use href="#ic-check-circle"/></svg>WhatsApp + Email outreach automation</div>
+            <div class="bill-feat"><svg class="ic" width="13" height="13" style="color:var(--s500)"><use href="#ic-lock"/></svg><span style="color:var(--s500)">Full Platform (22 Agents) — upgrade</span></div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="save-btn" onclick="showUpgradeModal()"><svg class="ic" width="14" height="14"><use href="#ic-layers"/></svg>Upgrade to Full Platform</button>
+            <button class="tb-btn ghost" onclick="toast('info','Invoice','Downloading invoice-feb2026.pdf')" style="flex:1">Download Invoice</button>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div id="stab-skills" class="settings-panel">
+          <div class="sp-title">Installed Skills</div>
+          <div class="skill-grid">
+            <div class="skill-item active" onclick="toggleSkill(this)"><div class="skill-check"><svg class="ic" width="8" height="8"><use href="#ic-check"/></svg></div><div class="skill-ico garment"><svg class="ic" width="16" height="16"><use href="#ic-layers"/></svg></div><div class="skill-name">Garment Skill</div><div class="skill-desc">Bangladesh · Vietnam · India · Turkey</div></div>
+            <div class="skill-item" onclick="toggleSkill(this)"><div class="skill-check"><svg class="ic" width="8" height="8"><use href="#ic-check"/></svg></div><div class="skill-ico saas"><svg class="ic" width="16" height="16"><use href="#ic-cpu"/></svg></div><div class="skill-name">SaaS Skill</div><div class="skill-desc">B2B software buyer signals</div></div>
+            <div class="skill-item" onclick="toggleSkill(this)"><div class="skill-check"><svg class="ic" width="8" height="8"><use href="#ic-check"/></svg></div><div class="skill-ico logistics"><svg class="ic" width="16" height="16"><use href="#ic-truck"/></svg></div><div class="skill-name">Logistics Skill</div><div class="skill-desc">3PL and freight buyers</div></div>
+            <div class="skill-item" onclick="toggleSkill(this)"><div class="skill-check"><svg class="ic" width="8" height="8"><use href="#ic-check"/></svg></div><div class="skill-ico health"><svg class="ic" width="16" height="16"><use href="#ic-shield"/></svg></div><div class="skill-name">HealthTech Skill</div><div class="skill-desc">Medical device procurement</div></div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div id="stab-notifs" class="settings-panel">
+          <div class="sp-title">HUNTER Notifications</div>
+          <div class="toggle-row"><div><div class="t-title">Instant BSCI Window Alerts</div><div class="t-desc">Alert when compliance window opens for a tracked buyer</div></div><div class="toggle-sw on" onclick="toggleSwitch(this)"></div></div>
+          <div class="toggle-row"><div><div class="t-title">Daily Signal Digest</div><div class="t-desc">Morning summary of top leads and signals</div></div><div class="toggle-sw on" onclick="toggleSwitch(this)"></div></div>
+          <div class="toggle-row"><div><div class="t-title">WhatsApp Auto-Send</div><div class="t-desc">Allow HUNTER to send pre-approved WhatsApp sequences</div></div><div class="toggle-sw" onclick="toggleSwitch(this)"></div></div>
+          <div class="toggle-row"><div><div class="t-title">Deal Won Celebration</div><div class="t-desc">HUNTER notifies team on deal wins</div></div><div class="toggle-sw on" onclick="toggleSwitch(this)"></div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /views -->
+</main>
+
+<!-- HUNTER PANEL -->
+<div class="hunter-panel" id="hunterPanel">
+  <div class="hp-top">
+    <div class="h-av"><svg class="ic" width="16" height="16"><use href="#ic-target"/></svg></div>
+    <div>
+      <div class="h-name">HUNTER</div>
+      <div class="h-status"><span class="h-status-dot"></span>Active · 12 targets tracked</div>
+    </div>
+    <div class="hp-close" onclick="closeHunter()"><svg class="ic" width="14" height="14"><use href="#ic-x"/></svg></div>
+  </div>
+  <div class="hp-ctx">
+    <div class="hp-ctx-lbl">CONTEXT</div>
+    <div class="hp-ctx-val" id="hp-ctx-val" onclick="showContextPicker()">
+      Primark Sourcing Ltd.
+      <svg class="ic" width="10" height="10"><use href="#ic-chevron-down"/></svg>
+    </div>
+  </div>
+  <div class="hp-quick">
+    <div class="qa-chip" onclick="hunterAction('brief')"><svg class="ic" width="10" height="10"><use href="#ic-list"/></svg>Attack Dossier</div>
+    <div class="qa-chip" onclick="hunterAction('whatsapp')"><svg class="ic" width="10" height="10"><use href="#ic-wp"/></svg>Draft WhatsApp</div>
+    <div class="qa-chip" onclick="hunterAction('email')"><svg class="ic" width="10" height="10"><use href="#ic-mail"/></svg>Write Email</div>
+    <div class="qa-chip" onclick="hunterAction('rank')"><svg class="ic" width="10" height="10"><use href="#ic-target"/></svg>Rank Leads</div>
+  </div>
+  <div class="hp-msgs" id="hp-msgs">
+    <div class="msg-h">
+      <div class="h-av-sm">H</div>
+      <div class="msg-bub bub-h">
+        <div class="msg-tc"><svg class="ic" width="8" height="8"><use href="#ic-scan"/></svg> scanning 47 active leads...</div>
+        <strong>3 targets. Windows closing fast.</strong><br><br>
+        <strong style="color:var(--stop)">●</strong> <strong>Primark (94/A)</strong> — BSCI audit in <strong style="color:var(--orange)">38 days</strong>. Compliance Manager active on LinkedIn 2h ago.<br><br>
+        <strong style="color:var(--orange)">●</strong> <strong>Inditex/Zara (89/A)</strong> — RFQ detected. Window ~5 days. Move today.<br><br>
+        <strong style="color:var(--warn)">●</strong> <strong>ASOS (86/A)</strong> — Booking open. 62 days but quota fills fast.
+        <div class="dossier">
+          <div class="dos-title"><svg class="ic" width="10" height="10"><use href="#ic-zap"/></svg> ATTACK DOSSIER — PRIMARK</div>
+          <div class="dos-row"><div class="dl">Decision Maker</div><div class="dv">Ramona Khalid</div></div>
+          <div class="dos-row"><div class="dl">Last Active</div><div class="dv">LinkedIn · 2h ago</div></div>
+          <div class="dos-row"><div class="dl">Signal</div><div class="dv">BSCI · 38 days left</div></div>
+          <div class="dos-row"><div class="dl">Your Edge</div><div class="dv">BSCI + WRAP certified</div></div>
+          <div class="dos-actions">
+            <div class="da-btn da-fire" onclick="confirmSend('whatsapp','primark')">Send WhatsApp</div>
+            <div class="da-btn da-line" onclick="dismissDossier(this)">Dismiss</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hp-input">
+    <div class="hp-bar">
+      <textarea class="hp-field" id="hp-input" placeholder="Ask HUNTER anything..." rows="1" onkeydown="handleHunterKey(event)"></textarea>
+      <button class="hp-send" onclick="sendHunter()"><svg class="ic" width="11" height="11"><use href="#ic-send"/></svg></button>
+    </div>
+    <div class="hp-hint">HUNTER · Garment Skill Active · fabricXai</div>
+  </div>
+</div>
+
+<!-- HUNTER TOGGLE BTN -->
+<div class="h-toggle hidden" id="h-toggle" onclick="openHunter()">
+  <svg class="ic" width="14" height="14" style="color:white"><use href="#ic-target"/></svg>
+  <div class="ht-text">HUNTER</div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- MODAL CONTAINER -->
+<div id="modal-container"></div>
+
+<!-- WIN OVERLAY CONTAINER -->
+<div id="win-container"></div>
+
+<!-- NOTES DRAWER -->
+<div class="notes-drawer" id="notes-drawer">
+  <div class="notes-handle" onclick="toggleNotes()">
+    <svg class="ic" width="13" height="13" style="color:var(--orange)"><use href="#ic-list"/></svg>
+    <div class="notes-handle-title">FIELD NOTES</div>
+    <div class="notes-count" id="notes-count">0</div>
+    <svg class="ic" width="12" height="12" style="color:var(--s500)" id="notes-chevron"><use href="#ic-chevron-right"/></svg>
+  </div>
+  <div class="notes-body" id="notes-body">
+    <div style="text-align:center;padding:20px;color:var(--s500);font-size:12px">No notes yet. Add context about your leads here.</div>
+  </div>
+  <div style="padding:10px 14px 14px">
+    <div class="notes-add">
+      <input class="notes-input" id="notes-lead-input" placeholder="Lead name..." style="max-width:100px"/>
+      <input class="notes-input" id="notes-text-input" placeholder="Add a note..." onkeydown="if(event.key==='Enter')addNote()"/>
+      <button class="act-btn" onclick="addNote()"><svg class="ic" width="10" height="10"><use href="#ic-plus"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- KEYBOARD SHORTCUTS OVERLAY -->
+<div id="kbd-container"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
