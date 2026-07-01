@@ -117,7 +117,106 @@
 
 
 </head>
-<body>
+<body class="logged-out">
+<script>if(localStorage.getItem('leadx_auth')==='1'){document.body.classList.remove('logged-out')}</script>
+
+<!-- ████████ LOGIN SCREEN ████████ -->
+<div class="login-screen" id="login-screen">
+  <div class="login-grid">
+
+    <!-- LEFT — SIGN IN FORM -->
+    <div class="login-col login-col-form">
+      <div class="login-form-wrap">
+        <div class="login-logo">
+          <div class="sb-logo-icon"><svg class="ic" width="20" height="20"><use href="#ic-target"/></svg></div>
+          <div class="sb-logo-text">
+            <div class="sb-logo-name">Lead<b>X</b></div>
+            <div class="sb-logo-sub">by fabricXai</div>
+          </div>
+        </div>
+
+        <h1 class="login-title">Welcome back</h1>
+        <p class="login-sub">Sign in to your AI lead intelligence workspace.</p>
+
+        <div class="login-demo-card">
+          <div class="ldc-head">
+            <svg class="ic" width="13" height="13" style="color:var(--orange)"><use href="#ic-info"/></svg>
+            DEMO CREDENTIALS
+          </div>
+          <div class="ldc-row"><span>Email</span><b>demo@leadx.ai</b></div>
+          <div class="ldc-row"><span>Password</span><b>demo1234</b></div>
+          <button type="button" class="ldc-fill" onclick="fillDemoLogin()">Autofill demo login</button>
+        </div>
+
+        <form class="login-form" id="login-form" onsubmit="return handleLogin(event)">
+          <div class="form-row">
+            <div class="form-lbl">Email address</div>
+            <input class="form-input" id="login-email" type="email" placeholder="you@company.com" autocomplete="username" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-lbl">Password</div>
+            <input class="form-input" id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" required/>
+          </div>
+          <div class="login-row-between">
+            <label class="login-remember">
+              <input type="checkbox" id="login-remember"/> Remember me
+            </label>
+            <a href="#" class="login-link" onclick="return false">Forgot password?</a>
+          </div>
+          <div class="login-error" id="login-error" style="display:none">
+            <svg class="ic" width="12" height="12"><use href="#ic-warn"/></svg>
+            <span id="login-error-text">Invalid credentials. Try the demo login above.</span>
+          </div>
+          <button type="submit" class="tb-btn fire login-submit">
+            <svg class="ic" width="13" height="13"><use href="#ic-lock"/></svg>
+            Sign In
+          </button>
+        </form>
+
+        <div class="login-foot">
+          Don't have a workspace? <a href="#" class="login-link" onclick="return false">Request access</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — PRODUCT / IDEA PANEL -->
+    <div class="login-col login-col-idea">
+      <div class="login-idea-bg"></div>
+      <div class="login-idea-content">
+        <span class="eco-badge">fabricXai ECOSYSTEM</span>
+        <h2 class="login-idea-title">Stop chasing leads.<br>Let HUNTER find them.</h2>
+        <p class="login-idea-copy">LeadX turns public signals — BSCI audit windows, RFQ activity, hiring moves, compliance deadlines — into a ranked pipeline for your sales team, in real time.</p>
+
+        <div class="login-idea-features">
+          <div class="lif-item">
+            <div class="lif-icon"><svg class="ic" width="15" height="15"><use href="#ic-zap"/></svg></div>
+            <div><div class="lif-title">Live Signal Feed</div><div class="lif-sub">AI-detected buyer intent, 24/7</div></div>
+          </div>
+          <div class="lif-item">
+            <div class="lif-icon"><svg class="ic" width="15" height="15"><use href="#ic-target"/></svg></div>
+            <div><div class="lif-title">Kill Score Ranking</div><div class="lif-sub">Know exactly who to chase first</div></div>
+          </div>
+          <div class="lif-item">
+            <div class="lif-icon"><svg class="ic" width="15" height="15"><use href="#ic-shield"/></svg></div>
+            <div><div class="lif-title">Compliance Windows</div><div class="lif-sub">Never miss a BSCI/SA8000 deadline</div></div>
+          </div>
+          <div class="lif-item">
+            <div class="lif-icon"><svg class="ic" width="15" height="15"><use href="#ic-send"/></svg></div>
+            <div><div class="lif-title">One-Click Outreach</div><div class="lif-sub">Email · WhatsApp · LinkedIn, ready to send</div></div>
+          </div>
+        </div>
+
+        <div class="login-idea-stats">
+          <div class="lis-item"><div class="lis-val">+18%</div><div class="lis-lbl">Pipeline growth / mo</div></div>
+          <div class="lis-item"><div class="lis-val">34%</div><div class="lis-lbl">Win rate</div></div>
+          <div class="lis-item"><div class="lis-val">12</div><div class="lis-lbl">Agents in ecosystem</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
 <!-- ████████ APP HTML ████████ -->
 <div class="app">
 
@@ -1008,7 +1107,7 @@
 </main>
 
 <!-- HUNTER PANEL -->
-<div class="hunter-panel" id="hunterPanel">
+<div class="hunter-panel hidden" id="hunterPanel">
   <div class="hp-top">
     <div class="h-av"><svg class="ic" width="16" height="16"><use href="#ic-target"/></svg></div>
     <div>
@@ -1063,7 +1162,7 @@
 </div>
 
 <!-- HUNTER TOGGLE BTN -->
-<div class="h-toggle hidden" id="h-toggle" onclick="openHunter()">
+<div class="h-toggle" id="h-toggle" onclick="openHunter()">
   <svg class="ic" width="14" height="14" style="color:white"><use href="#ic-target"/></svg>
   <div class="ht-text">HUNTER</div>
 </div>

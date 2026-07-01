@@ -645,3 +645,62 @@ tbody tr:last-child td{border-bottom:none}
 .ch-stat-val{font-family:var(--mono);font-size:13px;font-weight:700}
 .ch-bar{height:4px;background:var(--s100);border-radius:2px;margin-top:12px;overflow:hidden}
 .ch-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--orange),var(--teal));transition:width 1s ease}
+
+/* ══════════════════════════════════════
+   LOGIN SCREEN
+══════════════════════════════════════ */
+body.logged-out .app{display:none}
+body:not(.logged-out) .login-screen{display:none}
+
+.login-screen{position:fixed;inset:0;z-index:2000;background:var(--navy-900);overflow-y:auto}
+.login-grid{min-height:100vh;display:grid;grid-template-columns:minmax(360px,480px) 1fr}
+
+/* LEFT — form column */
+.login-col-form{display:flex;align-items:center;justify-content:center;padding:48px 40px}
+.login-form-wrap{width:100%;max-width:360px;animation:fadein .4s ease}
+.login-logo{display:flex;align-items:center;gap:10px;margin-bottom:32px}
+.login-title{font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:.01em;margin-bottom:6px}
+.login-sub{font-size:13px;color:var(--s500);margin-bottom:22px}
+
+.login-demo-card{background:var(--orange-10);border:1px solid var(--orange-20);border-radius:var(--r12);padding:14px 16px;margin-bottom:22px}
+.ldc-head{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--orange);display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.ldc-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--s700);padding:3px 0}
+.ldc-row b{font-family:var(--mono);color:var(--white);font-weight:600}
+.ldc-fill{width:100%;margin-top:10px;height:30px;border-radius:var(--r6);background:var(--orange);color:#fff;font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;transition:all .18s}
+.ldc-fill:hover{background:var(--orange-2)}
+
+.login-form .form-row{margin-bottom:14px}
+.login-row-between{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:12px}
+.login-remember{display:flex;align-items:center;gap:6px;color:var(--s500);cursor:pointer}
+.login-remember input{accent-color:var(--orange)}
+.login-link{color:var(--teal);text-decoration:none}
+.login-link:hover{text-decoration:underline}
+.login-error{display:flex;align-items:center;gap:6px;background:var(--stop10);border:1px solid rgba(239,68,68,.25);color:#FCA5A5;font-size:11.5px;border-radius:var(--r8);padding:9px 11px;margin-bottom:14px}
+.login-submit{width:100%;height:42px;justify-content:center;font-size:13px}
+.login-foot{margin-top:22px;text-align:center;font-size:12px;color:var(--s500)}
+
+/* RIGHT — idea / product column */
+.login-col-idea{position:relative;display:flex;align-items:center;padding:56px;overflow:hidden;background:linear-gradient(160deg,var(--navy-700),var(--navy-900) 70%)}
+.login-idea-bg{position:absolute;inset:0;background:
+  radial-gradient(circle at 15% 20%,rgba(249,115,22,.16),transparent 45%),
+  radial-gradient(circle at 85% 75%,rgba(87,172,175,.14),transparent 45%);
+  pointer-events:none}
+.login-idea-content{position:relative;max-width:520px}
+.login-idea-title{font-family:var(--display);font-size:38px;line-height:1.12;font-weight:800;letter-spacing:.005em;margin:18px 0 14px}
+.login-idea-copy{font-size:14px;line-height:1.6;color:var(--s700);margin-bottom:32px}
+
+.login-idea-features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:32px}
+.lif-item{display:flex;align-items:flex-start;gap:10px;background:var(--s50);border:1px solid var(--border);border-radius:var(--r12);padding:12px}
+.lif-icon{width:30px;height:30px;border-radius:var(--r8);background:var(--orange-10);color:var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lif-title{font-size:12.5px;font-weight:700}
+.lif-sub{font-size:11px;color:var(--s500);margin-top:2px}
+
+.login-idea-stats{display:flex;gap:28px;border-top:1px solid var(--border);padding-top:22px}
+.lis-val{font-family:var(--display);font-size:24px;font-weight:800;color:var(--orange)}
+.lis-lbl{font-size:11px;color:var(--s500);margin-top:2px}
+
+@media(max-width:900px){
+  .login-grid{grid-template-columns:1fr}
+  .login-col-idea{display:none}
+  .login-col-form{padding:32px 24px}
+}

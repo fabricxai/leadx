@@ -11,6 +11,39 @@ const STATE = {
   countdownStart: Date.now()
 };
 
+// ── LOGIN ────────────────────────────────────────
+const DEMO_CREDENTIALS = { email: 'demo@leadx.ai', password: 'demo1234' };
+
+function fillDemoLogin(){
+  document.getElementById('login-email').value = DEMO_CREDENTIALS.email;
+  document.getElementById('login-password').value = DEMO_CREDENTIALS.password;
+  document.getElementById('login-error').style.display = 'none';
+}
+
+function handleLogin(e){
+  e.preventDefault();
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const password = document.getElementById('login-password').value;
+  const remember = document.getElementById('login-remember').checked;
+  const errorBox = document.getElementById('login-error');
+
+  if(email === DEMO_CREDENTIALS.email && password === DEMO_CREDENTIALS.password){
+    errorBox.style.display = 'none';
+    if(remember) localStorage.setItem('leadx_auth','1');
+    document.body.classList.remove('logged-out');
+    setTimeout(()=>toast('success','Welcome back','Signed in to the LeadX demo workspace.'),400);
+  } else {
+    errorBox.style.display = 'flex';
+  }
+  return false;
+}
+
+function logout(){
+  localStorage.removeItem('leadx_auth');
+  document.body.classList.add('logged-out');
+  document.getElementById('login-password').value = '';
+}
+
 // ── SIDEBAR ──────────────────────────────────────
 function toggleSidebar(){
   const sb = document.getElementById('sidebar');
@@ -694,7 +727,7 @@ function showUserMenu(){
       <div onclick="closeModal();showUpgradeModal()" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r8);cursor:pointer;transition:background .18s" onmouseover="this.style.background='rgba(255,255,255,.06)'" onmouseout="this.style.background=''"><svg class="ic" width="14" height="14"><use href="#ic-layers"/></svg><span style="font-size:13px">Upgrade Plan</span></div>
       <div onclick="closeModal();showKeyboardShortcuts()" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r8);cursor:pointer;transition:background .18s" onmouseover="this.style.background='rgba(255,255,255,.06)'" onmouseout="this.style.background=''"><svg class="ic" width="14" height="14"><use href="#ic-info"/></svg><span style="font-size:13px">Keyboard Shortcuts</span></div>
       <div style="height:1px;background:var(--border);margin:4px 0"></div>
-      <div onclick="closeModal();toast('info','Signed out','Redirecting to login...')" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r8);cursor:pointer;transition:background .18s;color:var(--stop)" onmouseover="this.style.background='rgba(239,68,68,.06)'" onmouseout="this.style.background=''"><svg class="ic" width="14" height="14"><use href="#ic-logout"/></svg><span style="font-size:13px">Sign Out</span></div>
+      <div onclick="closeModal();logout()" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r8);cursor:pointer;transition:background .18s;color:var(--stop)" onmouseover="this.style.background='rgba(239,68,68,.06)'" onmouseout="this.style.background=''"><svg class="ic" width="14" height="14"><use href="#ic-logout"/></svg><span style="font-size:13px">Sign Out</span></div>
     </div>
   `,actions:[]});
 }
