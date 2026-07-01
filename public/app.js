@@ -213,8 +213,12 @@ function dismissToast(el){
 function showModal({title,icon,body,actions,large}){
   closeModal();
   const mc=document.getElementById('modal-container');
-  const btns=(actions||[]).map(a=>`<button class="m-btn ${a.cls||'ghost'}" onclick="(${a.action.toString()})()">${a.icon?`<svg class="ic" width="13" height="13"><use href="#${a.icon}"/></svg>`:''}${a.label}</button>`).join('');
+  const btns=(actions||[]).map((a,i)=>`<button class="m-btn ${a.cls||'ghost'}" data-action-idx="${i}">${a.icon?`<svg class="ic" width="13" height="13"><use href="#${a.icon}"/></svg>`:''}${a.label}</button>`).join('');
   mc.innerHTML=`<div class="modal-bg" id="modal-bg" onclick="handleModalBgClick(event)"><div class="modal${large?' modal-lg':''}" id="modal"><div class="modal-head"><div class="modal-title">${icon?`<div style="width:32px;height:32px;border-radius:var(--r8);background:var(--orange-10);display:flex;align-items:center;justify-content:center"><svg class="ic" width="16" height="16" style="color:var(--orange)"><use href="#${icon}"/></svg></div>`:''} ${title}</div><div class="modal-close" onclick="closeModal()"><svg class="ic" width="14" height="14"><use href="#ic-x"/></svg></div></div><div class="modal-body">${body}</div>${btns?`<div class="modal-footer">${btns}</div>`:''}</div></div>`;
+  (actions||[]).forEach((a,i)=>{
+    const btn=mc.querySelector(`[data-action-idx="${i}"]`);
+    if(btn) btn.addEventListener('click',a.action);
+  });
 }
 function handleModalBgClick(e){if(e.target.id==='modal-bg')closeModal();}
 function closeModal(){document.getElementById('modal-container').innerHTML='';}
